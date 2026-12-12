@@ -69,10 +69,10 @@ export const KPIS: readonly Kpi[] = [
   { id: "req", label: "Yêu cầu mới trong tuần", value: "37", spark: [20, 26, 24, 30, 28, 33, 31, 35, 34, 38, 36, 37] },
 ];
 export const TASK_BUCKETS: readonly TaskBucket[] = [
-  { id: "done", label: "Hoàn thành", count: 48, color: "#0754C3" },
-  { id: "doing", label: "Đang thực hiện", count: 21, color: "#1597EF" },
-  { id: "todo", label: "Chờ xử lý", count: 14, color: "#9FD3F6" },
-  { id: "late", label: "Quá hạn", count: 5, color: "#D6453D" },
+  { id: "done", label: "Hoàn thành", count: 48, color: "var(--color-brand-deep)" },
+  { id: "doing", label: "Đang thực hiện", count: 21, color: "var(--color-brand)" },
+  { id: "todo", label: "Chờ xử lý", count: 14, color: "var(--color-brand-pale)" },
+  { id: "late", label: "Quá hạn", count: 5, color: "var(--color-bad-mark)" },
 ];
 export const PROJECTS: readonly Project[] = [
   { id: "p1", name: "Cổng thông tin nội bộ", code: "Dự án mẫu 01", owner: "A", progress: 72, status: "ok", statusLabel: "Đúng tiến độ", due: "15/12" },

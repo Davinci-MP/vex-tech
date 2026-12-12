@@ -38,11 +38,11 @@ export function CrmPreview() {
             key={m.label}
             className={`${cardClass} flex items-baseline justify-between gap-2.5 px-3 py-2.5 min-[560px]:block min-[820px]:px-4 min-[820px]:py-3`}
           >
-            <p className="min-w-0 font-ui text-[12.5px] text-[#5f7089]">{m.label}</p>
+            <p className="min-w-0 font-ui text-[12.5px] text-ink-3">{m.label}</p>
             <p className="whitespace-nowrap text-lg font-semibold tracking-[-0.02em] text-ink tabular-nums min-[820px]:text-[22px]">
               {m.value}
               {m.unit ? (
-                <span className="ml-1 font-ui text-[13px] font-medium tracking-normal text-[#5f7089]">
+                <span className="ml-1 font-ui text-[13px] font-medium tracking-normal text-ink-3">
                   {m.unit}
                 </span>
               ) : null}
@@ -55,9 +55,9 @@ export function CrmPreview() {
         <div className="relative max-w-[320px] min-w-[200px] flex-1">
           <ShowcaseIcon
             name="search"
-            className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#5f7089]"
+            className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3"
           />
-          <div className="min-h-10 rounded-full border border-[#c6dff0] bg-white py-2.5 pl-9 pr-3 font-ui text-sm text-[#5f7089]">
+          <div className="min-h-10 rounded-full border border-line-strong bg-white py-2.5 pl-9 pr-3 font-ui text-sm text-ink-3">
             Tìm cơ hội...
           </div>
         </div>
@@ -68,7 +68,7 @@ export function CrmPreview() {
           {OWNERS.map((o) => (
             <span
               key={o.id}
-              className="grid min-h-9 place-items-center rounded-full border border-[#c6dff0] bg-white px-3.5 text-body"
+              className="grid min-h-9 place-items-center rounded-full border border-line-strong bg-white px-3.5 text-body"
             >
               {o.name}
             </span>
@@ -89,17 +89,17 @@ export function CrmPreview() {
               <section
                 key={stage.id}
                 aria-label={stage.name}
-                className={`min-w-0 content-start gap-2 rounded-[14px] min-[820px]:grid min-[820px]:border min-[820px]:border-brand-deep/10 min-[820px]:bg-[#f6fbff] min-[820px]:p-2.5 ${
+                className={`min-w-0 content-start gap-2 rounded-[14px] min-[820px]:grid min-[820px]:border min-[820px]:border-brand-deep/10 min-[820px]:bg-brand-tint min-[820px]:p-2.5 ${
                   index === 0 ? "grid" : "hidden"
                 }`}
               >
                 <div className="hidden items-baseline justify-between gap-2 px-1 pt-0.5 min-[820px]:flex">
                   <b className="text-[13px] font-semibold text-ink">{stage.name}</b>
-                  <span className="font-ui text-xs text-[#5f7089] tabular-nums">
+                  <span className="font-ui text-xs text-ink-3 tabular-nums">
                     {deals.length}
                   </span>
                 </div>
-                <p className="hidden px-1 pb-1 font-ui text-xs text-[#5f7089] tabular-nums min-[820px]:block">
+                <p className="hidden px-1 pb-1 font-ui text-xs text-ink-3 tabular-nums min-[820px]:block">
                   {formatVnd(sum(deals))} triệu ₫
                 </p>
                 <ul className="grid gap-2.5 min-[560px]:grid-cols-2 min-[820px]:grid-cols-1 min-[820px]:gap-2">
@@ -109,7 +109,7 @@ export function CrmPreview() {
                       className="grid gap-2 rounded-xl border border-brand-deep/10 bg-white p-3"
                     >
                       <div>
-                        <p className="font-ui text-xs text-[#5f7089]">{d.company}</p>
+                        <p className="font-ui text-xs text-ink-3">{d.company}</p>
                         <p className="text-[13.5px] font-semibold leading-[1.35] text-ink">
                           {d.title}
                         </p>

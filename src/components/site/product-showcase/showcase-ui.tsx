@@ -5,11 +5,11 @@ export const formatVnd = (value: number) =>
   new Intl.NumberFormat("vi-VN").format(value);
 
 export const toneClass: Record<Tone, string> = {
-  ok: "bg-[#e6f6ee] text-[#0f7a50]",
-  warn: "bg-[#fff4dc] text-[#9a5b00]",
-  bad: "bg-[#fdecea] text-[#b42318]",
+  ok: "bg-ok-soft text-ok",
+  warn: "bg-warn-soft text-warn",
+  bad: "bg-bad-soft text-bad",
   info: "bg-brand-light text-brand-deep",
-  mute: "bg-[#eef3f8] text-body",
+  mute: "bg-mute-soft text-body",
 };
 
 export function Pill({
@@ -88,7 +88,7 @@ export function ShowcaseIcon({
 /** Nhãn bắt buộc: luôn hiển thị trên mọi cửa sổ minh họa. */
 export function DemoPill() {
   return (
-    <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f0d9a3] bg-[#fff4dc] px-2.5 py-0.5 font-ui text-xs font-semibold text-[#9a5b00] before:size-1.5 before:rounded-full before:bg-[#d9971a] before:content-['']">
+    <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-warn-line bg-warn-soft px-2.5 py-0.5 font-ui text-xs font-semibold text-warn before:size-1.5 before:rounded-full before:bg-warn-dot before:content-['']">
       Dữ liệu minh họa
     </span>
   );

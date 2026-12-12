@@ -31,14 +31,14 @@ export function AutomationPreview() {
               <div
                 className={`grid h-full grid-cols-[34px_minmax(0,1fr)_auto] content-start items-center gap-x-3 gap-y-2.5 rounded-[14px] border-[1.5px] bg-white p-3.5 ${
                   selected
-                    ? "border-brand-deep shadow-[0_0_0_1px_var(--color-brand-deep)]"
+                    ? "border-brand-deep ring-1 ring-brand-deep"
                     : "border-brand-deep/10"
                 }`}
               >
                 <span className="grid size-[34px] place-items-center rounded-[10px] bg-brand-light text-brand-deep">
                   <ShowcaseIcon name={stage.icon} className="size-[17px]" />
                 </span>
-                <span className="hidden font-ui text-[11.5px] font-medium uppercase tracking-[0.04em] text-[#5f7089] min-[820px]:col-start-2 min-[820px]:row-start-1 min-[820px]:block">
+                <span className="hidden font-ui text-[11.5px] font-medium uppercase tracking-[0.04em] text-ink-3 min-[820px]:col-start-2 min-[820px]:row-start-1 min-[820px]:block">
                   {stage.step}
                 </span>
                 <span className="col-start-3 row-start-1">
@@ -48,7 +48,7 @@ export function AutomationPreview() {
                   <b className="block text-[14.5px] font-semibold leading-[1.3] text-ink">
                     {stage.title}
                   </b>
-                  <small className="mt-0.5 block font-ui text-[12.5px] leading-[1.4] text-[#5f7089]">
+                  <small className="mt-0.5 block font-ui text-[12.5px] leading-[1.4] text-ink-3">
                     {stage.subtitle}
                   </small>
                 </div>
@@ -56,7 +56,7 @@ export function AutomationPreview() {
               {last ? null : (
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-[-2px] left-[31px] h-5 w-0.5 bg-[#c6dff0] min-[820px]:bottom-auto min-[820px]:left-auto min-[820px]:right-[-2px] min-[820px]:top-[38px] min-[820px]:h-0.5 min-[820px]:w-[22px]"
+                  className="absolute bottom-[-2px] left-[31px] h-5 w-0.5 bg-line-strong min-[820px]:bottom-auto min-[820px]:left-auto min-[820px]:right-[-2px] min-[820px]:top-[38px] min-[820px]:h-0.5 min-[820px]:w-[22px]"
                 />
               )}
             </li>
@@ -67,25 +67,25 @@ export function AutomationPreview() {
       <div className="grid gap-3 min-[820px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className={`${cardClass} grid content-start gap-3.5 p-[18px]`}>
           <div>
-            <p className="font-ui text-[12.5px] text-[#5f7089]">{first.step}</p>
+            <p className="font-ui text-[12.5px] text-ink-3">{first.step}</p>
             <h4 className="text-base font-semibold text-ink">{first.title}</h4>
           </div>
           <div className="grid gap-2.5 min-[560px]:grid-cols-2">
-            <div className="min-w-0 rounded-xl border border-brand-deep/10 bg-[#f6fbff] p-3">
-              <h5 className="mb-2 font-ui text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#5f7089]">
+            <div className="min-w-0 rounded-xl border border-brand-deep/10 bg-brand-tint p-3">
+              <h5 className="mb-2 font-ui text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-3">
                 Dữ liệu vào
               </h5>
               <dl className="grid gap-1.5 font-ui text-[13px]">
                 {source.record.map(([label, value]) => (
                   <div key={label} className="grid gap-px">
-                    <dt className="text-[11.5px] text-[#5f7089]">{label}</dt>
+                    <dt className="text-[11.5px] text-ink-3">{label}</dt>
                     <dd className="m-0 break-words text-ink">{value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <div className="min-w-0 rounded-xl border border-brand-deep/10 bg-[#f6fbff] p-3">
-              <h5 className="mb-2 font-ui text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#5f7089]">
+            <div className="min-w-0 rounded-xl border border-brand-deep/10 bg-brand-tint p-3">
+              <h5 className="mb-2 font-ui text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-3">
                 Đầu ra
               </h5>
               <dl className="grid gap-1.5 font-ui text-[13px]">
@@ -95,7 +95,7 @@ export function AutomationPreview() {
                   ["Trạng thái", "Chờ chạy"],
                 ].map(([label, value]) => (
                   <div key={label} className="grid gap-px">
-                    <dt className="text-[11.5px] text-[#5f7089]">{label}</dt>
+                    <dt className="text-[11.5px] text-ink-3">{label}</dt>
                     <dd className="m-0 break-words text-ink">{value}</dd>
                   </div>
                 ))}
@@ -108,8 +108,8 @@ export function AutomationPreview() {
           <p className="font-ui text-[14.5px] font-semibold text-ink">
             Nhật ký chạy (mô phỏng)
           </p>
-          <div className="grid min-h-[190px] content-center justify-items-center gap-2 rounded-xl border border-brand-deep/10 bg-[#f6fbff] px-3.5 py-5 text-center font-ui text-[13.5px] text-[#5f7089]">
-            <ShowcaseIcon name="activity" className="size-10 text-[#c6dff0]" />
+          <div className="grid min-h-[190px] content-center justify-items-center gap-2 rounded-xl border border-brand-deep/10 bg-brand-tint px-3.5 py-5 text-center font-ui text-[13.5px] text-ink-3">
+            <ShowcaseIcon name="activity" className="size-10 text-line-strong" />
             <b className="text-[14.5px] font-semibold text-body">Chưa có lượt chạy</b>
             <span>Nhấn “Chạy mô phỏng” để xem dữ liệu đi qua từng bước.</span>
           </div>

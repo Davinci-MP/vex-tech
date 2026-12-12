@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* docs/design chứa prototype và bản sao code cũ: không quét để tránh sinh CSS thừa. */
+@source not "../../docs";
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -11,6 +13,29 @@
   --color-brand-light: #eaf7ff;
   --color-ink: #0a1f3d;
   --color-body: #43536b;
+  /* Chữ phụ: #5f7089 đạt ~5:1 trên nền trắng (S2A dùng #6a7b92 chỉ ~4.3:1, không đạt AA). */
+  --color-ink-3: #5f7089;
+  --color-brand-tint: #f6fbff;
+  --color-brand-pale: #9fd3f6;
+  --color-brand-hover: #0a4aa8;
+  --color-line: #d9eaf6;
+  --color-line-strong: #c6dff0;
+  --color-chrome: #cbe0f0;
+  /* Trạng thái: luôn đi kèm chữ, không chỉ dựa vào màu. */
+  --color-ok: #0f7a50;
+  --color-ok-soft: #e6f6ee;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fff4dc;
+  --color-warn-line: #f0d9a3;
+  --color-warn-dot: #d9971a;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdecea;
+  --color-bad-mark: #d6453d;
+  --color-mute-soft: #eef3f8;
+  --shadow-soft: 0 1px 2px rgba(7, 84, 195, 0.06), 0 4px 12px rgba(7, 84, 195, 0.05);
+  --shadow-raised: 0 2px 4px rgba(7, 84, 195, 0.05), 0 18px 44px rgba(7, 84, 195, 0.1);
+  --shadow-cta: 0 6px 18px rgba(7, 84, 195, 0.25);
+  --shadow-cta-hover: 0 10px 24px rgba(7, 84, 195, 0.3);
   --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
   --font-ui: var(--font-inter), var(--font-be-vietnam), ui-sans-serif,
     system-ui, sans-serif;

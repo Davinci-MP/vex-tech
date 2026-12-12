@@ -1,0 +1,795 @@
+<title>VEX Tech Product Showcase</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: header + three-way tab selector above one "workspace stage" holding a desktop-like app window; each category swaps the whole window. */
+:root {
+  --bg: #FFFFFF;
+  --bg-soft: #EAF7FF;
+  --bg-tint: #F6FBFF;
+  --ink: #0A1B33;
+  --ink-2: #435570;
+  --ink-3: #5F7089;
+  --line: #D9EAF6;
+  --line-2: #C6DFF0;
+  --brand: #1597EF;
+  --brand-deep: #0754C3;
+  --ok: #0F7A50; --ok-bg: #E6F6EE;
+  --warn: #9A5B00; --warn-bg: #FFF4DC;
+  --bad: #B42318; --bad-bg: #FDECEA;
+  --font-display: "Be Vietnam Pro", "Inter", system-ui, sans-serif;
+  --font-ui: "Inter", "Be Vietnam Pro", system-ui, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(7,84,195,.06), 0 4px 12px rgba(7,84,195,.05);
+  --shadow-md: 0 2px 4px rgba(7,84,195,.05), 0 18px 44px rgba(7,84,195,.10);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1,h2,h3,h4,h5 { font-family: var(--font-display); margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0; }
+ul,ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+input, select { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 2px; border-radius: 6px; }
+svg { display: block; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.vs { padding-block: 112px; background: var(--bg); }
+
+/* header */
+.vs-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px 64px; align-items: end; margin-bottom: 48px; }
+.vs-head > * { min-width: 0; }
+.eyebrow { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-deep); margin-bottom: 14px; }
+.vs-head h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.12; font-weight: 600; }
+.vs-head p { color: var(--ink-2); font-size: 17px; line-height: 1.65; max-width: 52ch; }
+
+/* tabs */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.tab { text-align: left; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; background: #fff; transition: border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease); min-width: 0; }
+.tab:hover { border-color: var(--line-2); background: var(--bg-tint); }
+.tab[aria-selected="true"] { border-color: var(--brand-deep); background: #fff; box-shadow: 0 0 0 1px var(--brand-deep), var(--shadow-sm); }
+.tab-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--bg-soft); color: var(--brand-deep); display: grid; place-items: center; transition: background .25s, color .25s; }
+.tab[aria-selected="true"] .tab-ico { background: var(--brand-deep); color: #fff; }
+.tab b { font-family: var(--font-display); font-weight: 600; font-size: 16px; display: block; line-height: 1.3; }
+.tab small { color: var(--ink-3); font-size: 13.5px; display: block; line-height: 1.4; margin-top: 2px; }
+.tab .t-short { display: none; }
+
+/* stage + window */
+.stage { background: var(--bg-soft); border-radius: 28px; padding: 28px; }
+.vs-panel { animation: swap .38s var(--ease) both; }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.win { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; }
+.win-bar { display: flex; align-items: center; gap: 8px; padding: 11px 16px; background: var(--bg-tint); border-bottom: 1px solid var(--line); }
+.win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #CBE0F0; flex: none; }
+.win-title { margin-left: 8px; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.demo-pill { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warn-bg); border: 1px solid #F0D9A3; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.demo-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #D9971A; }
+.stage-note { margin-top: 18px; font-size: 13.5px; color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
+.stage-note svg { margin-top: 3px; color: var(--ink-3); }
+
+/* shared bits */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; line-height: 1.5; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); } .pill.warn { color: var(--warn); background: var(--warn-bg); } .pill.bad { color: var(--bad); background: var(--bad-bg); }
+.pill.info { color: var(--brand-deep); background: var(--bg-soft); } .pill.mute { color: var(--ink-2); background: #EEF3F8; }
+.pill.run::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: pulse 1.3s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 500; border: 1px solid transparent; transition: background .2s, border-color .2s, transform .2s var(--ease), opacity .2s; white-space: nowrap; min-height: 40px; }
+.btn-p { background: var(--brand-deep); color: #fff; } .btn-p:hover:not(:disabled) { background: #0a4aa8; transform: translateY(-1px); }
+.btn-g { background: #fff; color: var(--brand-deep); border-color: var(--line-2); } .btn-g:hover:not(:disabled) { background: var(--bg-tint); border-color: var(--brand); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.seg { display: inline-flex; background: var(--bg-soft); border-radius: 999px; padding: 3px; }
+.seg button { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); min-height: 32px; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--brand-deep); box-shadow: var(--shadow-sm); }
+.card { border: 1px solid var(--line); border-radius: 14px; background: #fff; min-width: 0; }
+.h-sm { font-size: 14.5px; font-weight: 600; }
+.mute { color: var(--ink-3); font-size: 12.5px; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-soft); color: var(--brand-deep); font-size: 11.5px; font-weight: 600; display: grid; place-items: center; flex: none; font-family: var(--font-display); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* skeleton */
+.sk-wrap { padding: 20px; display: grid; gap: 14px; min-height: 420px; align-content: start; }
+.sk { background: linear-gradient(90deg, #EAF3FA 25%, #F6FBFF 50%, #EAF3FA 75%); background-size: 200% 100%; animation: sk 1.3s linear infinite; border-radius: 10px; }
+@keyframes sk { to { background-position: -200% 0; } }
+.sk-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+/* ===== dashboard ===== */
+.db { display: grid; grid-template-columns: 188px minmax(0, 1fr); }
+.db-side { background: var(--bg-tint); border-right: 1px solid var(--line); padding: 16px 12px; display: grid; gap: 4px; align-content: start; }
+.db-brand { display: flex; gap: 10px; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; padding: 4px 8px 14px; }
+.db-brand i { width: 22px; height: 22px; border-radius: 7px; background: var(--brand-deep); flex: none; }
+.db-nav { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 10px; font-size: 13.5px; color: var(--ink-2); }
+.db-nav.on { background: #fff; color: var(--brand-deep); font-weight: 500; box-shadow: var(--shadow-sm); }
+.db-main { padding: 20px 22px 22px; display: grid; gap: 16px; min-width: 0; align-content: start; }
+.db-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.db-top h3 { font-size: 20px; font-weight: 600; }
+.db-top .who { display: flex; gap: 10px; align-items: center; color: var(--ink-3); font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 14px 16px 12px; display: grid; gap: 4px; }
+.kpi small { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; }
+.kpi b { white-space: nowrap; font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.kpi svg { width: 100%; height: 26px; margin-top: 4px; }
+.kpi .u { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+.db-mid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 12px; }
+.chart-card { padding: 16px 16px 12px; }
+.card-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-h .big { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); margin: 0 0 10px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 0; border-top: 3px solid var(--brand-deep); border-radius: 2px; }
+.legend i.d { border-top: 2px dashed var(--ink-3); }
+.ch { display: grid; grid-template-columns: 40px minmax(0, 1fr); }
+.ch-y { position: relative; height: 200px; }
+.ch-y span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ch-plot { position: relative; height: 200px; }
+.ch-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ch-guide { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-2); transition: left .3s var(--ease); }
+.ch-dot { position: absolute; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--brand-deep); transform: translate(-50%, -50%); transition: left .3s var(--ease), top .3s var(--ease); }
+.ch-tip { position: absolute; top: 4px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 10px; padding: 7px 10px; font-size: 12px; line-height: 1.45; white-space: nowrap; pointer-events: none; transition: left .3s var(--ease); z-index: 2; }
+.ch-tip b { font-family: var(--font-display); font-weight: 600; }
+.ch-x { grid-column: 2; display: grid; margin-top: 6px; }
+.ch-x button { font-size: 11.5px; color: var(--ink-3); padding: 7px 0; border-radius: 8px; min-height: 32px; font-variant-numeric: tabular-nums; }
+.ch-x button:hover { color: var(--brand-deep); background: var(--bg-tint); }
+.ch-x button[aria-pressed="true"] { color: #fff; background: var(--brand-deep); font-weight: 600; }
+.tasks { padding: 16px; display: grid; gap: 14px; align-content: start; }
+.stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 2px; background: #fff; }
+.stack i { display: block; transition: opacity .2s, flex-grow .4s var(--ease); min-width: 4px; }
+.stack.hl i { opacity: .25; } .stack.hl i.on { opacity: 1; }
+.t-list { display: grid; gap: 4px; }
+.t-list button { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; text-align: left; font-size: 13.5px; color: var(--ink-2); min-height: 40px; transition: background .2s; }
+.t-list button:hover, .t-list button[aria-pressed="true"] { background: var(--bg-tint); }
+.t-list button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--line-2); }
+.t-list i { width: 12px; height: 12px; border-radius: 4px; }
+.t-list b { font-family: var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.proj { padding: 4px 16px 6px; }
+.proj-h, .proj-r { display: grid; grid-template-columns: minmax(0, 2.2fr) 40px minmax(0, 1.4fr) 130px 84px; gap: 14px; align-items: center; }
+.proj-h { font-size: 12px; color: var(--ink-3); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.proj-r { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.proj-r:last-child { border-bottom: 0; }
+.proj-r .nm { font-weight: 500; min-width: 0; }
+.proj-r .nm small { display: block; color: var(--ink-3); font-weight: 400; font-size: 12px; }
+.prog { display: flex; align-items: center; gap: 10px; }
+.prog i { flex: 1; height: 6px; border-radius: 6px; background: var(--bg-soft); overflow: hidden; display: block; }
+.prog i s { display: block; height: 100%; background: var(--brand-deep); border-radius: 6px; text-decoration: none; }
+.prog span { font-size: 12px; color: var(--ink-2); width: 34px; text-align: right; }
+.proj-r .due { color: var(--ink-3); font-size: 12.5px; text-align: right; }
+.proj .m-l { display: none; }
+
+/* ===== workflow ===== */
+.wf { padding: 20px 22px 22px; display: grid; gap: 16px; }
+.wf-bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.wf-bar h3 { font-size: 20px; font-weight: 600; }
+.wf-ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.sw { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); min-height: 36px; text-align: left; }
+.sw i { width: 36px; height: 20px; border-radius: 999px; background: #C7D6E6; position: relative; transition: background .2s; flex: none; }
+.sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.sw[aria-checked="true"] i { background: var(--brand-deep); } .sw[aria-checked="true"] i::after { transform: translateX(16px); }
+.sw:disabled { opacity: .55; cursor: not-allowed; }
+.pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.pn { position: relative; padding-right: 18px; min-width: 0; }
+.pn:last-child { padding-right: 0; }
+.pn::after { content: ""; position: absolute; top: 38px; right: -2px; width: 22px; height: 2px; background: var(--line-2); }
+.pn.fill::after { background: var(--brand-deep); }
+.pn:last-child::after { display: none; }
+.node { width: 100%; text-align: left; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; display: grid; gap: 10px; transition: border-color .25s, box-shadow .25s, background .25s; height: 100%; align-content: start; }
+.node:hover { border-color: var(--line-2); }
+.node[aria-pressed="true"] { border-color: var(--brand-deep); box-shadow: 0 0 0 1px var(--brand-deep); }
+.node.running { background: var(--bg-tint); }
+.node-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.node-ico { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-soft); color: var(--brand-deep); display: grid; place-items: center; transition: background .25s, color .25s; }
+.node.done .node-ico, .node.running .node-ico { background: var(--brand-deep); color: #fff; }
+.node b { font-family: var(--font-display); font-size: 14.5px; font-weight: 600; display: block; line-height: 1.3; }
+.node small { color: var(--ink-3); font-size: 12.5px; line-height: 1.4; display: block; margin-top: 2px; }
+.node .step { font-size: 11.5px; color: var(--ink-3); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.wf-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; }
+.insp { padding: 18px; display: grid; gap: 14px; align-content: start; }
+.insp h4 { font-size: 16px; font-weight: 600; }
+.insp p { color: var(--ink-2); font-size: 14px; }
+.io { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.io > div { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
+.io h5 { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; }
+.kv { display: grid; gap: 6px; font-size: 13px; }
+.kv div { display: grid; gap: 1px; }
+.kv dt { color: var(--ink-3); font-size: 11.5px; } .kv dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; color: var(--ink-2); background: #fff; min-height: 36px; transition: all .2s; }
+.chips button[aria-pressed="true"] { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.chips button:disabled { opacity: .55; cursor: not-allowed; }
+.gate { border: 1.5px solid #F0D9A3; background: var(--warn-bg); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.gate b { color: var(--warn); font-size: 14px; }
+.gate .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tg { display: grid; gap: 8px; }
+.tg li { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.stats b { font-family: var(--font-display); font-size: 22px; display: block; line-height: 1.2; }
+.stats small { font-size: 12px; color: var(--ink-3); }
+.hist li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.logp { padding: 16px; display: grid; gap: 10px; align-content: start; min-height: 260px; }
+.log { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; align-content: start; flex: 1; min-height: 190px; font-size: 12.5px; }
+.log li { display: grid; grid-template-columns: 58px 1fr; gap: 8px; animation: swap .3s var(--ease) both; color: var(--ink-2); }
+.log time { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-3); font-size: 12px; }
+.log li.warn { color: var(--warn); } .log li.ok { color: var(--ok); } .log li.bad { color: var(--bad); }
+.empty { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 22px 14px; color: var(--ink-3); font-size: 13.5px; align-content: center; flex: 1; }
+.empty svg.e { color: var(--line-2); }
+.empty b { color: var(--ink-2); font-family: var(--font-display); font-size: 14.5px; }
+
+/* ===== CRM ===== */
+.crm { position: relative; padding: 20px 22px 22px; display: grid; gap: 16px; min-height: 560px; align-content: start; }
+.crm-top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.crm-top h3 { font-size: 20px; font-weight: 600; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.metrics .card { padding: 12px 16px; }
+.metrics small { color: var(--ink-3); font-size: 12.5px; display: block; }
+.metrics b { white-space: nowrap; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.metrics .u { font-size: 13px; color: var(--ink-3); font-weight: 500; margin-left: 4px; letter-spacing: 0; }
+.crm-tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.search { position: relative; flex: 1 1 200px; max-width: 320px; }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+.search input { width: 100%; padding: 9px 12px 9px 36px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; font-size: 14px; min-height: 40px; color: var(--ink); }
+.search input:focus { outline: 2px solid var(--brand-deep); outline-offset: 1px; border-color: transparent; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.col { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 8px; min-width: 0; align-content: start; }
+.col-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 2px 4px 4px; }
+.col-h b { font-family: var(--font-display); font-size: 13px; font-weight: 600; }
+.col-h span { font-size: 12px; color: var(--ink-3); }
+.col-s { font-size: 12px; color: var(--ink-3); padding: 0 4px 4px; }
+.deal { text-align: left; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.deal:hover { border-color: var(--brand); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.deal[aria-expanded="true"] { border-color: var(--brand-deep); box-shadow: 0 0 0 1px var(--brand-deep); }
+.deal small { color: var(--ink-3); font-size: 12px; }
+.deal b { font-size: 13.5px; font-weight: 500; line-height: 1.35; display: block; }
+.deal .ft { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.deal .val { font-family: var(--font-display); font-weight: 600; font-size: 13px; }
+.col-empty { border: 1.5px dashed var(--line-2); border-radius: 12px; padding: 16px 10px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+.mstages { display: none; }
+.drawer-scrim { position: absolute; inset: 0; background: rgba(10,27,51,.16); z-index: 4; animation: fade .25s both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(360px, 100%); background: #fff; border-left: 1px solid var(--line); box-shadow: -18px 0 40px rgba(7,84,195,.12); z-index: 5; padding: 20px; display: grid; gap: 14px; align-content: start; overflow-y: auto; animation: slide .32s var(--ease) both; }
+@keyframes slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.drawer-h { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.drawer-h h4 { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.drawer-h h4:focus { outline: none; }
+.x { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--ink-2); flex: none; border: 1px solid var(--line); }
+.x:hover { background: var(--bg-tint); }
+.drawer .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.drawer .grid2 > div { background: var(--bg-tint); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.tl { display: grid; gap: 0; }
+.tl li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; padding-bottom: 12px; position: relative; font-size: 13px; color: var(--ink-2); }
+.tl li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); margin-top: 6px; }
+.tl li::after { content: ""; position: absolute; left: 3px; top: 16px; bottom: 0; width: 2px; background: var(--line); }
+.tl li:last-child::after { display: none; }
+.tl small { display: block; color: var(--ink-3); font-size: 12px; }
+.fld { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.fld select { padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; min-height: 40px; color: var(--ink); }
+
+/* ===== below stage ===== */
+.caps { display: grid; grid-template-columns: 220px repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; align-items: start; }
+.caps h3 { font-size: 15px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.caps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+.caps li svg { color: var(--brand-deep); margin-top: 3px; }
+.caps .link { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--brand-deep); font-weight: 500; font-size: 14.5px; }
+.caps .link:hover { text-decoration: underline; }
+
+/* ===== responsive ===== */
+@media (max-width: 1099px) {
+  .vs { padding-block: 88px; }
+  .db { grid-template-columns: 60px minmax(0, 1fr); }
+  .db-side { padding: 14px 8px; justify-items: center; }
+  .db-nav span, .db-brand span { display: none; }
+  .db-nav { padding: 10px; }
+  .db-brand { padding: 4px 0 12px; }
+  .db-mid { grid-template-columns: 1fr; }
+  .tasks { grid-template-columns: 1fr 1fr; align-items: center; gap: 18px; }
+  .tasks .card-h { grid-column: 1 / -1; margin-bottom: 0; }
+  .board { grid-template-columns: repeat(5, 212px); overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
+  .col { scroll-snap-align: start; }
+  .caps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .caps > :first-child { grid-column: 1 / -1; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+  .caps .link { margin-top: 0; }
+}
+@media (max-width: 819px) {
+  .vs { padding-block: 64px; }
+  .vs-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 32px; }
+  .tabs { gap: 8px; }
+  .tab { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 12px 6px; gap: 8px; border-radius: 16px; }
+  .tab small, .tab .t-long { display: none; }
+  .tab .t-short { display: block; font-size: 13px; line-height: 1.3; }
+  .tab b { font-size: 13px; }
+  .stage { padding: 12px; border-radius: 22px; }
+  .db { grid-template-columns: 1fr; }
+  .db-side { display: none; }
+  .db-main, .wf, .crm { padding: 14px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .tasks { grid-template-columns: 1fr; }
+  .proj-h { display: none; }
+  .proj-r { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 0; }
+  .proj-r .own { display: none; }
+  .proj-r .prog { grid-column: 1 / -1; order: 3; }
+  .proj-r .due { order: 4; grid-column: 1 / -1; text-align: left; }
+  .proj-r .due::before { content: "Hạn: "; }
+  .pipe { grid-template-columns: 1fr; gap: 0; }
+  .pn { padding: 0 0 16px 0; }
+  .pn::after { top: auto; bottom: -2px; right: auto; left: 31px; width: 2px; height: 20px; }
+  .pn:last-child { padding-bottom: 0; }
+  .node { grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; }
+  .node-top { display: contents; }
+  .node-top .step { display: none; }
+  .node-top .pill { grid-column: 3; grid-row: 1; }
+  .node-top .node-ico { grid-column: 1; grid-row: 1; }
+  .node > div:last-child { grid-column: 2; grid-row: 1; }
+  .wf-grid { grid-template-columns: 1fr; }
+  .io { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .metrics .card { padding: 10px 12px; }
+  .metrics b { font-size: 18px; }
+  .board { display: block; overflow: visible; padding: 0; }
+  .col { display: none; background: transparent; border: 0; padding: 0; }
+  .col.m-on { display: grid; }
+  .col-h, .col-s { display: none; }
+  .col.m-on .deals { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  .mstages { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -2px; }
+  .mstages button { flex: none; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; color: var(--ink-2); min-height: 40px; background: #fff; display: inline-flex; gap: 8px; align-items: center; }
+  .mstages button[aria-pressed="true"] { background: var(--brand-deep); color: #fff; border-color: var(--brand-deep); }
+  .mstages button span { font-size: 11.5px; opacity: .85; }
+  .col-empty { grid-column: 1 / -1; }
+  .drawer { inset: 0; width: 100%; border-left: 0; }
+  .caps { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+  .caps ul { display: grid; gap: 16px; }
+  .caps > :first-child { display: grid; gap: 8px; }
+  .caps .link { margin-top: 4px; }
+}
+@media (max-width: 559px) {
+  .col.m-on .deals { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr; }
+  .metrics .card { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .metrics small { min-width: 0; }
+  .stats { grid-template-columns: 1fr 1fr 1fr; }
+  .win-title { display: none; }
+  .demo-pill { margin-left: 8px; }
+  .win-bar { padding: 10px 12px; }
+}
+@media (max-width: 400px) {
+  .kpis { grid-template-columns: 1fr; }
+  .kpi { grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+  .kpi svg { grid-column: 1 / -1; }
+  .kpi small { grid-column: 1; } .kpi b { grid-column: 2; text-align: right; }
+  .stage { padding: 8px; }
+  .tab .tab-ico { width: 34px; height: 34px; }
+  .stats b { font-size: 18px; }
+  .stats div { padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+const vnd = (v) => new Intl.NumberFormat("vi-VN").format(v);
+
+function useReduced() {
+  const q = "(prefers-reduced-motion: reduce)";
+  const [r, setR] = useState(() => { try { return window.matchMedia(q).matches; } catch (e) { return false; } });
+  useEffect(() => {
+    let m; try { m = window.matchMedia(q); } catch (e) { return; }
+    const f = () => setR(m.matches);
+    m.addEventListener ? m.addEventListener("change", f) : m.addListener(f);
+    return () => { m.removeEventListener ? m.removeEventListener("change", f) : m.removeListener(f); };
+  }, []);
+  return r;
+}
+
+function useNarrow() {
+  const q = "(max-width: 559px)";
+  const [r, setR] = useState(() => { try { return window.matchMedia(q).matches; } catch (e) { return false; } });
+  useEffect(() => {
+    let m; try { m = window.matchMedia(q); } catch (e) { return; }
+    const f = () => setR(m.matches);
+    m.addEventListener ? m.addEventListener("change", f) : m.addListener(f);
+    return () => { m.removeEventListener ? m.removeEventListener("change", f) : m.removeListener(f); };
+  }, []);
+  return r;
+}
+
+const P = {
+  grid: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z",
+  bolt: "M13 2 3 14h9l-1 8 10-12h-9l1-8z",
+  users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+  check: "M20 6 9 17l-5-5",
+  arrow: "M5 12h14M13 6l6 6-6 6",
+  play: "M6 4l14 8-14 8V4z",
+  spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z",
+  inbox: "M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13l3.5 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z",
+  link: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
+  activity: "M22 12h-4l-3 9L9 3l-3 9H2",
+  search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",
+  x: "M6 6l12 12M18 6 6 18",
+  folder: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  list: "M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01",
+  chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  cal: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+  info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01",
+  refresh: "M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M3 21v-5h5M21 3v5h-5",
+};
+const Icon = ({ n, s = 20, sw = 1.7 }) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${sw} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d=${P[n]} /></svg>`;
+const Pill = ({ tone = "mute", run, children }) => html`<span class=${"pill " + tone + (run ? " run" : "")}>${children}</span>`;
+
+/* ============ typed-shape mock data (mirrors showcase.data.ts) ============ */
+const CATS = [
+  { id: "dashboard", tab: "Quản trị doanh nghiệp", short: "Dashboard", desc: "KPI, doanh thu, dự án và công việc", icon: "grid", title: "VEX Dashboard · bản minh họa",
+    caps: ["Theo dõi KPI, doanh thu và tiến độ trên một màn hình.", "Biểu đồ tương tác: chọn từng tháng để xem chi tiết.", "Có thể phân quyền để mỗi vai trò chỉ thấy dữ liệu phù hợp."] },
+  { id: "automation", tab: "Tự động hóa AI", short: "Tự động hóa AI", desc: "Luồng từ tiếp nhận đến giám sát", icon: "bolt", title: "VEX Automation · bản minh họa",
+    caps: ["Luồng xử lý rõ ràng từ tiếp nhận đến giám sát.", "Người xác nhận ở các bước quan trọng, AI chỉ đề xuất.", "Thử lại có kiểm soát và khóa chống xử lý trùng."] },
+  { id: "crm", tab: "CRM & Bán hàng", short: "CRM & Bán hàng", desc: "Pipeline cơ hội theo giai đoạn", icon: "users", title: "VEX CRM · bản minh họa",
+    caps: ["Pipeline theo giai đoạn, số liệu cập nhật ngay khi thay đổi.", "Chi tiết cơ hội, lịch sử trao đổi và bước tiếp theo.", "Lọc theo người phụ trách và tìm kiếm nhanh."] },
+];
+
+const MONTHS = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"];
+const REV  = [820, 910, 880, 1040, 1100, 1020, 1180, 1250, 1210, 1330, 1290, 1420];
+const PLAN = [900, 920, 950, 1000, 1050, 1100, 1150, 1200, 1250, 1300, 1350, 1400];
+const YMAX = 1600, YTICKS = [0, 400, 800, 1200, 1600];
+const KPIS = [
+  { id: "rev", label: "Doanh thu tháng (giả định)", spark: [52, 57, 55, 65, 69, 64, 74, 78, 76, 83, 81, 89] },
+  { id: "proj", label: "Dự án đang chạy", value: "12", spark: [8, 9, 9, 10, 11, 11, 12, 12, 11, 12, 12, 12] },
+  { id: "late", label: "Công việc quá hạn", value: "5", spark: [9, 8, 8, 7, 8, 6, 7, 6, 6, 5, 6, 5] },
+  { id: "req", label: "Yêu cầu mới trong tuần", value: "37", spark: [20, 26, 24, 30, 28, 33, 31, 35, 34, 38, 36, 37] },
+];
+const TASKS = [
+  { id: "done", label: "Hoàn thành", n: 48, c: "#0754C3" },
+  { id: "doing", label: "Đang thực hiện", n: 21, c: "#1597EF" },
+  { id: "todo", label: "Chờ xử lý", n: 14, c: "#9FD3F6" },
+  { id: "late", label: "Quá hạn", n: 5, c: "#D6453D" },
+];
+const PROJECTS = [
+  { id: "p1", name: "Cổng thông tin nội bộ", code: "Dự án mẫu 01", owner: "A", progress: 72, status: "ok", statusLabel: "Đúng tiến độ", due: "15/12" },
+  { id: "p2", name: "Tự động hóa đối soát đơn hàng", code: "Dự án mẫu 02", owner: "B", progress: 45, status: "warn", statusLabel: "Cần chú ý", due: "28/12" },
+  { id: "p3", name: "Ứng dụng quản lý kho", code: "Dự án mẫu 03", owner: "C", progress: 88, status: "ok", statusLabel: "Đúng tiến độ", due: "05/12" },
+  { id: "p4", name: "Dashboard báo cáo điều hành", code: "Dự án mẫu 04", owner: "A", progress: 20, status: "bad", statusLabel: "Chậm", due: "20/01" },
+];
+
+const SOURCES = {
+  form: { label: "Biểu mẫu web", rec: [["Mã yêu cầu", "DEMO-0412"], ["Kênh", "Biểu mẫu web"], ["Người gửi", "Khách hàng mẫu"], ["Nội dung", "Cần báo giá hệ thống quản lý kho cho 2 chi nhánh."]], cls: "Yêu cầu báo giá", pri: "Cao", sum: "Báo giá phần mềm quản lý kho, 2 chi nhánh." },
+  email: { label: "Email", rec: [["Mã yêu cầu", "DEMO-0412"], ["Kênh", "Email"], ["Người gửi", "Khách hàng mẫu"], ["Nội dung", "Muốn kết nối phần mềm kế toán với hệ thống bán hàng hiện có."]], cls: "Tư vấn tích hợp", pri: "Trung bình", sum: "Kết nối phần mềm kế toán với hệ thống bán hàng." },
+  csv: { label: "Tệp CSV", rec: [["Mã yêu cầu", "DEMO-0412"], ["Kênh", "Tệp CSV"], ["Người gửi", "Bộ phận vận hành mẫu"], ["Nội dung", "Tệp gồm 120 dòng đơn hàng mẫu cần đối soát."]], cls: "Đối soát dữ liệu", pri: "Thấp", sum: "Đối soát 120 dòng đơn hàng mẫu." },
+};
+const STAGES_WF = [
+  { id: "input", step: "Bước 1", title: "Tiếp nhận dữ liệu", sub: "Biểu mẫu, email, tệp", icon: "inbox" },
+  { id: "ai", step: "Bước 2", title: "Xử lý bằng AI", sub: "Phân loại và tóm tắt", icon: "spark" },
+  { id: "integrate", step: "Bước 3", title: "Tích hợp hệ thống", sub: "Ghi dữ liệu, gửi thông báo", icon: "link" },
+  { id: "monitor", step: "Bước 4", title: "Giám sát", sub: "Nhật ký và lịch sử chạy", icon: "activity" },
+];
+const SEED_RUNS = [
+  { id: "r1", label: "Lượt chạy mẫu #3", when: "09:12", status: "ok", text: "Thành công" },
+  { id: "r2", label: "Lượt chạy mẫu #2", when: "08:47", status: "warn", text: "Thử lại 1 lần" },
+  { id: "r3", label: "Lượt chạy mẫu #1", when: "08:20", status: "ok", text: "Thành công" },
+];
+
+const CRM_STAGES = [
+  { id: "lead", name: "Tiềm năng" }, { id: "contacted", name: "Đã liên hệ" }, { id: "proposal", name: "Đề xuất" },
+  { id: "negotiation", name: "Đàm phán" }, { id: "won", name: "Chốt (mẫu)" },
+];
+const OWNERS = [{ id: "A", name: "Nhân viên A" }, { id: "B", name: "Nhân viên B" }, { id: "C", name: "Nhân viên C" }];
+const DEALS0 = [
+  { id: "d1", company: "Doanh nghiệp mẫu A", title: "Cổng khách hàng nội bộ", value: 180, stage: "lead", owner: "A", source: "Website", next: "Thứ Ba · Gọi tìm hiểu nhu cầu", log: [["Hôm nay", "Nhận yêu cầu từ biểu mẫu website"]] },
+  { id: "d2", company: "Doanh nghiệp mẫu B", title: "Tự động hóa đối soát đơn", value: 240, stage: "lead", owner: "B", source: "Giới thiệu", next: "Thứ Tư · Gửi câu hỏi khảo sát", log: [["Hôm qua", "Được giới thiệu qua đối tác"]] },
+  { id: "d3", company: "Doanh nghiệp mẫu C", title: "Dashboard điều hành", value: 150, stage: "contacted", owner: "A", source: "Sự kiện", next: "Thứ Năm · Hẹn demo 30 phút", log: [["2 ngày trước", "Trao đổi qua điện thoại"], ["4 ngày trước", "Gặp tại sự kiện"]] },
+  { id: "d4", company: "Doanh nghiệp mẫu D", title: "Ứng dụng quản lý kho", value: 320, stage: "contacted", owner: "C", source: "Website", next: "Thứ Sáu · Gửi tài liệu giới thiệu", log: [["Hôm qua", "Gửi email giới thiệu"]] },
+  { id: "d5", company: "Doanh nghiệp mẫu E", title: "Tích hợp kế toán và bán hàng", value: 410, stage: "proposal", owner: "B", source: "Giới thiệu", next: "Thứ Hai · Trình bày đề xuất", log: [["Hôm nay", "Hoàn thiện bản đề xuất"], ["3 ngày trước", "Khảo sát quy trình"]] },
+  { id: "d6", company: "Doanh nghiệp mẫu F", title: "Hệ thống chăm sóc khách hàng", value: 280, stage: "proposal", owner: "A", source: "Website", next: "Thứ Ba · Chờ phản hồi đề xuất", log: [["Hôm qua", "Gửi đề xuất"]] },
+  { id: "d7", company: "Doanh nghiệp mẫu G", title: "Cổng đại lý", value: 520, stage: "negotiation", owner: "C", source: "Sự kiện", next: "Thứ Tư · Thống nhất phạm vi", log: [["Hôm nay", "Thảo luận phạm vi giai đoạn 1"]] },
+  { id: "d8", company: "Doanh nghiệp mẫu H", title: "Báo cáo vận hành tự động", value: 195, stage: "won", owner: "B", source: "Giới thiệu", next: "Bắt đầu khảo sát chi tiết", log: [["Hôm qua", "Đã chốt phạm vi (mẫu)"]] },
+];
+
+/* ============ shell ============ */
+function Skeleton() {
+  return html`<div class="sk-wrap" aria-hidden="true">
+    <div class="sk" style=${{ height: 28, width: "34%" }}></div>
+    <div class="sk-row">${[0, 1, 2, 3].map((i) => html`<div key=${i} class="sk" style=${{ height: 88 }}></div>`)}</div>
+    <div class="sk" style=${{ height: 190 }}></div>
+    <div class="sk" style=${{ height: 90 }}></div></div>`;
+}
+function usePanelReady(active, reduced, first) {
+  const [ready, setReady] = useState(first || reduced);
+  const seen = useRef(first);
+  useEffect(() => {
+    if (active && !seen.current) {
+      seen.current = true;
+      if (reduced) { setReady(true); return; }
+      setTimeout(() => setReady(true), 450);
+    }
+  }, [active]);
+  return ready || reduced;
+}
+function Panel({ cat, active, first, reduced, children }) {
+  const ready = usePanelReady(active, reduced, first);
+  return html`<div role="tabpanel" id=${"vs-panel-" + cat.id} aria-labelledby=${"vs-tab-" + cat.id} hidden=${!active} tabindex="0" class="vs-panel" aria-busy=${active && !ready}>
+    <div class="win">
+      <div class="win-bar"><i></i><i></i><i></i><span class="win-title">${cat.title}</span><span class="demo-pill">Dữ liệu minh họa</span></div>
+      ${ready ? children : html`<${Skeleton} />`}
+    </div></div>`;
+}
+
+/* ============ 1. dashboard ============ */
+function smooth(pts) {
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ` C${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`;
+  }
+  return d;
+}
+function Spark({ data }) {
+  const mx = Math.max(...data), mn = Math.min(...data);
+  const pts = data.map((v, i) => `${(i / (data.length - 1)) * 100},${26 - ((v - mn) / (mx - mn || 1)) * 22 - 2}`).join(" ");
+  return html`<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points=${pts} fill="none" stroke="#1597EF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>`;
+}
+function Dashboard() {
+  const [range0, setRange] = useState("12");
+  const narrow = useNarrow();
+  const range = narrow ? "6" : range0;
+  const [sel, setSel] = useState(11);
+  const [hl, setHl] = useState(null);
+  const idx = range === "6" ? [6, 7, 8, 9, 10, 11] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  const n = idx.length;
+  const m = idx.includes(sel) ? sel : 11;
+  const pts = idx.map((k, i) => ({ k, x: ((i + 0.5) / n) * 100, y: 100 - (REV[k] / YMAX) * 100, py: 100 - (PLAN[k] / YMAX) * 100 }));
+  const cur = pts.find((p) => p.k === m);
+  const area = smooth(pts.map((p) => ({ x: p.x, y: p.y }))) + ` L${pts[n - 1].x} 100 L${pts[0].x} 100 Z`;
+  const total = TASKS.reduce((a, t) => a + t.n, 0);
+  return html`<div class="db">
+    <aside class="db-side" aria-hidden="true">
+      <div class="db-brand"><i></i><span>Ứng dụng mẫu</span></div>
+      <div class="db-nav on"><${Icon} n="grid" s=${17} /><span>Tổng quan</span></div>
+      <div class="db-nav"><${Icon} n="folder" s=${17} /><span>Dự án</span></div>
+      <div class="db-nav"><${Icon} n="list" s=${17} /><span>Công việc</span></div>
+      <div class="db-nav"><${Icon} n="chart" s=${17} /><span>Báo cáo</span></div>
+      <div class="db-nav"><${Icon} n="users" s=${17} /><span>Nhân sự</span></div>
+    </aside>
+    <div class="db-main">
+      <div class="db-top"><h3>Tổng quan điều hành</h3><div class="who"><span>Năm mẫu</span><span class="avatar" aria-hidden="true">AB</span></div></div>
+      <div class="kpis" role="list">
+        ${KPIS.map((k) => html`<div class="card kpi" role="listitem" key=${k.id}>
+          <small>${k.label}</small>
+          <b class="num">${k.id === "rev" ? html`${vnd(REV[m])}<span class="u">triệu ₫</span>` : k.value}</b>
+          <${Spark} data=${k.spark} /></div>`)}
+      </div>
+      <div class="db-mid">
+        <div class="card chart-card">
+          <div class="card-h">
+            <div><div class="h-sm">Doanh thu theo tháng</div><div class="big num">${vnd(REV[m])} <span class="u mute">triệu ₫ · ${MONTHS[m]}</span></div></div>
+            <div class="seg" role="group" aria-label="Khoảng thời gian" hidden=${narrow}>
+              <button aria-pressed=${range === "6"} onClick=${() => setRange("6")}>6 tháng</button>
+              <button aria-pressed=${range === "12"} onClick=${() => setRange("12")}>12 tháng</button>
+            </div>
+          </div>
+          <div class="legend"><span><i></i>Doanh thu (giả định)</span><span><i class="d"></i>Kế hoạch (giả định)</span></div>
+          <div class="ch">
+            <div class="ch-y" aria-hidden="true">${YTICKS.map((t) => html`<span key=${t} style=${{ top: 100 - (t / YMAX) * 100 + "%" }}>${vnd(t)}</span>`)}</div>
+            <div class="ch-plot">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                ${YTICKS.map((t) => html`<line key=${t} x1="0" x2="100" y1=${100 - (t / YMAX) * 100} y2=${100 - (t / YMAX) * 100} stroke="#D9EAF6" stroke-width="1" vector-effect="non-scaling-stroke" />`)}
+                <path d=${area} fill="rgba(21,151,239,.12)" />
+                <path d=${smooth(pts.map((p) => ({ x: p.x, y: p.py })))} fill="none" stroke="#5F7089" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" />
+                <path d=${smooth(pts.map((p) => ({ x: p.x, y: p.y })))} fill="none" stroke="#0754C3" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+              </svg>
+              <div class="ch-guide" style=${{ left: cur.x + "%" }}></div>
+              <div class="ch-dot" style=${{ left: cur.x + "%", top: cur.y + "%" }}></div>
+              <div class="ch-tip num" style=${{ left: `clamp(70px, ${cur.x}%, calc(100% - 70px))` }}><b>${MONTHS[m]}</b> · ${vnd(REV[m])} · KH ${vnd(PLAN[m])}</div>
+            </div>
+            <div class="ch-x" style=${{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
+              ${pts.map((p) => html`<button key=${p.k} aria-pressed=${p.k === m} onClick=${() => setSel(p.k)} aria-label=${`${MONTHS[p.k].replace("T", "Tháng ")}: doanh thu ${vnd(REV[p.k])} triệu đồng, kế hoạch ${vnd(PLAN[p.k])} triệu đồng (dữ liệu minh họa)`}>${MONTHS[p.k]}</button>`)}
+            </div>
+          </div>
+          <p class="sr" aria-live="polite">${`Đang xem ${MONTHS[m].replace("T", "tháng ")}: doanh thu ${vnd(REV[m])} triệu đồng, dữ liệu minh họa.`}</p>
+        </div>
+        <div class="card tasks">
+          <div class="card-h"><div><div class="h-sm">Trạng thái công việc</div><div class="mute num">${total} công việc mẫu</div></div></div>
+          <div class=${"stack" + (hl ? " hl" : "")} aria-hidden="true">${TASKS.map((t) => html`<i key=${t.id} class=${hl === t.id ? "on" : ""} style=${{ background: t.c, flexGrow: t.n }}></i>`)}</div>
+          <ul class="t-list">${TASKS.map((t) => html`<li key=${t.id}><button aria-pressed=${hl === t.id} onClick=${() => setHl(hl === t.id ? null : t.id)}><i style=${{ background: t.c }}></i><span>${t.label}</span><b>${t.n}</b></button></li>`)}</ul>
+        </div>
+      </div>
+      <div class="card proj">
+        <div class="proj-h" aria-hidden="true"><span>Dự án</span><span>PT</span><span>Tiến độ</span><span>Trạng thái</span><span style=${{ textAlign: "right" }}>Hạn</span></div>
+        <ul>${PROJECTS.map((p) => html`<li class="proj-r" key=${p.id}>
+          <div class="nm">${p.name}<small>${p.code}</small></div>
+          <span class="avatar own" title=${"Người phụ trách " + p.owner}>${p.owner}</span>
+          <div class="prog"><i><s style=${{ width: p.progress + "%" }}></s></i><span class="num">${p.progress}%</span></div>
+          <span><${Pill} tone=${p.status}>${p.statusLabel}<//></span>
+          <span class="due num">${p.due}</span></li>`)}</ul>
+      </div>
+    </div></div>`;
+}
+
+/* ============ 2. automation ============ */
+const clock = (s) => { const t = 9 * 3600 + 30 * 60 + s; const f = (x) => String(x).padStart(2, "0"); return `${f(Math.floor(t / 3600))}:${f(Math.floor((t % 3600) / 60))}:${f(t % 60)}`; };
+function Automation({ reduced }) {
+  const [src, setSrc] = useState("form");
+  const [approval, setApproval] = useState(true);
+  const [flaky, setFlaky] = useState(false);
+  const [sel, setSel] = useState(0);
+  const [pos, setPos] = useState(-1);          // -1 idle, 0..3 current stage, 4 finished
+  const [busy, setBusy] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [retry, setRetry] = useState(false);
+  const [rejected, setRejected] = useState(false);
+  const [logs, setLogs] = useState([]);
+  const [runs, setRuns] = useState([]);
+  const tick = useRef(0); const timer = useRef(null); const cfg = useRef({});
+  cfg.current = { src, approval, flaky };
+  const D = reduced ? 160 : 950;
+  const S = SOURCES[src];
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const add = (text, tone) => { tick.current += 2; const t = clock(tick.current); setLogs((l) => [...l, { t, text, tone }]); };
+  const finish = (res) => { setBusy(false); setWaiting(false); setRuns((r) => [{ id: "n" + Date.now(), label: `Lượt chạy mô phỏng #${r.length + 4}`, when: clock(tick.current).slice(0, 5), status: res.tone, text: res.text }, ...r]); };
+  const go = (k) => {
+    const c = cfg.current, s = SOURCES[c.src];
+    setPos(k); setSel(k);
+    if (k === 0) { add(`Nhận bản ghi DEMO-0412 từ ${s.label}`); timer.current = setTimeout(() => go(1), D); }
+    else if (k === 1) {
+      add(`AI phân loại: ${s.cls}, ưu tiên ${s.pri}`);
+      if (c.approval) { setWaiting(true); add("Đang chờ người phụ trách xác nhận", "warn"); }
+      else timer.current = setTimeout(() => go(2), D);
+    } else if (k === 2) {
+      if (c.flaky) {
+        setRetry(true); add("Lỗi tạm thời khi ghi vào CRM mẫu (timeout)", "warn"); add("Thử lại 1/3 sau 2 giây", "warn");
+        timer.current = setTimeout(() => { setRetry(false); add("Thử lại thành công", "ok"); add("Đã ghi CRM mẫu và gửi thông báo nội bộ. Khóa chống trùng: DEMO-0412-v1", "ok"); timer.current = setTimeout(() => go(3), D); }, D * 1.5);
+      } else { add("Đã ghi CRM mẫu và gửi thông báo nội bộ. Khóa chống trùng: DEMO-0412-v1", "ok"); timer.current = setTimeout(() => go(3), D); }
+    } else if (k === 3) {
+      add("Giám sát ghi nhận lượt chạy hoàn tất (mô phỏng)", "ok");
+      timer.current = setTimeout(() => { setPos(4); finish({ tone: c.flaky ? "warn" : "ok", text: c.flaky ? "Thử lại 1 lần" : "Thành công" }); }, D * 0.6);
+    }
+  };
+  const run = () => { if (busy) return; clearTimeout(timer.current); tick.current = 0; setLogs([]); setRejected(false); setRetry(false); setWaiting(false); setBusy(true); go(0); };
+  const approve = () => { setWaiting(false); add("Người phụ trách đã xác nhận", "ok"); timer.current = setTimeout(() => go(2), D * 0.6); };
+  const reject = () => { setWaiting(false); setRejected(true); add("Người phụ trách đã từ chối. Luồng dừng, không ghi dữ liệu", "bad"); finish({ tone: "bad", text: "Đã từ chối" }); };
+  const reset = () => { clearTimeout(timer.current); setPos(-1); setLogs([]); setBusy(false); setWaiting(false); setRetry(false); setRejected(false); setSel(0); };
+
+  const st = (k) => {
+    if (k === 1 && rejected) return ["bad", "Đã từ chối", "rejected"];
+    if (k === 1 && waiting) return ["warn", "Chờ xác nhận", "waiting"];
+    if (k === 2 && retry) return ["warn", "Thử lại 1/3", "running"];
+    if (rejected && k > 1) return ["mute", "Không chạy", ""];
+    if (pos > k || pos === 4) return ["ok", "Hoàn tất", "done"];
+    if (pos === k) return ["info", "Đang chạy", "running"];
+    return ["mute", "Sẵn sàng", ""];
+  };
+  const stage = STAGES_WF[sel];
+  const kv = (rows) => html`<dl class="kv">${rows.map(([a, b]) => html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl>`;
+  const done = (k) => pos > k || pos === 4;
+
+  let body;
+  if (sel === 0) body = html`<div class="chips" role="group" aria-label="Nguồn dữ liệu đầu vào">${Object.entries(SOURCES).map(([k, v]) => html`<button key=${k} aria-pressed=${src === k} disabled=${busy} onClick=${() => setSrc(k)}>${v.label}</button>`)}</div>
+    <div class="io"><div><h5>Dữ liệu vào</h5>${kv(S.rec)}</div><div><h5>Đầu ra</h5>${kv([["Định dạng", "Bản ghi chuẩn hóa (JSON)"], ["Kiểm tra", "Đủ trường bắt buộc"], ["Trạng thái", done(0) || pos >= 0 ? "Đã tiếp nhận" : "Chờ chạy"]])}</div></div>`;
+  else if (sel === 1) body = html`${waiting ? html`<div class="gate" role="group" aria-label="Chờ xác nhận"><b>Cần người xác nhận trước khi ghi vào hệ thống</b><p>AI đề xuất phân loại <b>${S.cls}</b>, ưu tiên <b>${S.pri}</b>. Bạn xác nhận hoặc từ chối.</p><div class="row"><button class="btn btn-p" onClick=${approve}>Duyệt và tiếp tục</button><button class="btn btn-g" onClick=${reject}>Từ chối</button></div></div>` : null}
+    <div class="io"><div><h5>Dữ liệu vào</h5>${kv([["Nội dung", S.rec[3][1]]])}</div><div><h5>Đề xuất của AI</h5>${kv([["Phân loại", S.cls], ["Ưu tiên", S.pri], ["Tóm tắt", S.sum]])}</div></div>
+    <p>AI chỉ đề xuất. Quy tắc bật “Cần người xác nhận” giữ con người ở bước quan trọng.</p>`;
+  else if (sel === 2) { const w = pos < 2 ? ["mute", "Chờ"] : retry ? ["warn", "Thử lại 1/3"] : pos === 2 && !rejected ? ["info", "Đang ghi"] : ["ok", "Đã ghi"];
+    body = html`<ul class="tg">${["CRM (mẫu)", "Phần mềm kế toán (mẫu)", "Thông báo nội bộ (mẫu)"].map((t) => html`<li key=${t}><span>${t}</span><${Pill} tone=${rejected ? "mute" : w[0]} run=${!rejected && w[1] === "Đang ghi"}>${rejected ? "Không ghi" : w[1]}<//></li>`)}</ul>
+    <div class="io"><div><h5>Độ tin cậy</h5>${kv([["Khóa chống trùng", "DEMO-0412-v1"], ["Thử lại", "Tối đa 3 lần, giãn cách tăng dần"]])}</div><div><h5>Phương thức</h5>${kv([["Kết nối", "API chính thức (mô phỏng)"], ["Khi lỗi", "Ghi nhật ký, không ghi trùng"]])}</div></div>`; }
+  else body = html`<div class="stats"><div><b class="num">${runs.length + 3}</b><small>Lượt chạy</small></div><div><b class="num">${runs.filter((r) => r.status === "ok").length + 2}</b><small>Thành công</small></div><div><b class="num">${runs.filter((r) => r.status !== "ok").length + 1}</b><small>Cần chú ý</small></div></div>
+    <div><h5 class="mute" style=${{ marginBottom: 4 }}>Lịch sử gần đây</h5><ul class="hist">${[...runs, ...SEED_RUNS].slice(0, 4).map((r) => html`<li key=${r.id}><span>${r.label}<span class="mute"> · ${r.when}</span></span><${Pill} tone=${r.status}>${r.text}<//></li>`)}</ul></div>`;
+
+  return html`<div class="wf">
+    <div class="wf-bar"><h3>Luồng xử lý yêu cầu mới</h3>
+      <div class="wf-ctl">
+        <button class="sw" role="switch" aria-checked=${approval} disabled=${busy} onClick=${() => setApproval(!approval)}><i></i>Cần người xác nhận</button>
+        <button class="sw" role="switch" aria-checked=${flaky} disabled=${busy} onClick=${() => setFlaky(!flaky)}><i></i>Mô phỏng lỗi tạm thời</button>
+        ${pos === 4 || rejected ? html`<button class="btn btn-g" onClick=${reset}><${Icon} n="refresh" s=${15} />Đặt lại</button>` : null}
+        <button class="btn btn-p" onClick=${run} disabled=${busy}><${Icon} n="play" s=${12} />${busy ? "Đang chạy..." : "Chạy mô phỏng"}</button>
+      </div></div>
+    <ol class="pipe" aria-label="Các bước của luồng">
+      ${STAGES_WF.map((s, k) => { const [tone, label, cls] = st(k); return html`<li class=${"pn" + (done(k) && !(rejected) ? " fill" : "")} key=${s.id}>
+        <button class=${"node " + cls} aria-pressed=${sel === k} onClick=${() => setSel(k)}>
+          <span class="node-top"><span class="node-ico"><${Icon} n=${s.icon} s=${17} /></span><span class="step">${s.step}</span><${Pill} tone=${tone} run=${cls === "running"}>${label}<//></span>
+          <div><b>${s.title}</b><small>${s.sub}</small></div></button></li>`; })}
+    </ol>
+    <div class="wf-grid">
+      <div class="card insp"><div><div class="mute">${stage.step}</div><h4>${stage.title}</h4></div>${body}</div>
+      <div class="card logp"><div class="h-sm">Nhật ký chạy (mô phỏng)</div>
+        ${logs.length === 0 ? html`<div class="log"><div class="empty"><svg class="e" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P.activity} /></svg><b>Chưa có lượt chạy</b><span>Nhấn “Chạy mô phỏng” để xem dữ liệu đi qua từng bước.</span></div></div>`
+          : html`<ul class="log" role="log" aria-live="polite">${logs.map((l, i) => html`<li key=${i} class=${l.tone || ""}><time>${l.t}</time><span>${l.text}</span></li>`)}</ul>`}
+      </div>
+    </div></div>`;
+}
+
+/* ============ 3. CRM ============ */
+function Crm({ reduced }) {
+  const [deals, setDeals] = useState(DEALS0);
+  const [owner, setOwner] = useState("all");
+  const [q, setQ] = useState("");
+  const [openId, setOpenId] = useState(null);
+  const [mStage, setMStage] = useState("lead");
+  const [msg, setMsg] = useState("");
+  const head = useRef(null); const last = useRef(null);
+  const vis = deals.filter((d) => (owner === "all" || d.owner === owner) && (q.trim() === "" || (d.company + " " + d.title).toLowerCase().includes(q.trim().toLowerCase())));
+  const open = deals.find((d) => d.id === openId);
+  useEffect(() => { if (openId && head.current) head.current.focus(); }, [openId]);
+  const close = () => { const id = openId; setOpenId(null); setTimeout(() => { const el = document.getElementById("deal-" + id); if (el) el.focus(); }, 0); };
+  const move = (id, stage) => {
+    const d = deals.find((x) => x.id === id); if (!d || d.stage === stage) return;
+    setDeals(deals.map((x) => x.id === id ? { ...x, stage, log: [["Vừa xong", "Chuyển sang giai đoạn " + CRM_STAGES.find((s) => s.id === stage).name], ...x.log] } : x));
+    setMStage(stage); setMsg(`Đã chuyển ${d.company} sang giai đoạn ${CRM_STAGES.find((s) => s.id === stage).name}.`);
+  };
+  const openDeals = deals.filter((d) => d.stage !== "won"), wonDeals = deals.filter((d) => d.stage === "won");
+  const sum = (a) => a.reduce((t, d) => t + d.value, 0);
+  const onKey = (e) => { if (e.key === "Escape" && openId) { e.stopPropagation(); close(); } };
+  const clear = () => { setQ(""); setOwner("all"); };
+  const nextStage = open ? CRM_STAGES[CRM_STAGES.findIndex((s) => s.id === open.stage) + 1] : null;
+  return html`<div class="crm" onKeyDown=${onKey}>
+    <div class="crm-top"><h3>Pipeline bán hàng</h3><${Pill} tone="mute">Quý mẫu<//></div>
+    <div class="metrics">
+      <div class="card"><small>Giá trị pipeline mở (giả định)</small><b class="num">${vnd(sum(openDeals))}<span class="u">triệu ₫</span></b></div>
+      <div class="card"><small>Cơ hội đang mở</small><b class="num">${openDeals.length}</b></div>
+      <div class="card"><small>Đã chốt (mẫu)</small><b class="num">${vnd(sum(wonDeals))}<span class="u">triệu ₫</span></b></div>
+    </div>
+    <div class="crm-tools">
+      <div class="search"><${Icon} n="search" s=${16} /><label class="sr" for="crm-q">Tìm cơ hội hoặc doanh nghiệp</label><input id="crm-q" type="search" placeholder="Tìm cơ hội..." value=${q} onInput=${(e) => setQ(e.target.value)} onChange=${(e) => setQ(e.target.value)} /></div>
+      <div class="chips" role="group" aria-label="Lọc theo người phụ trách">
+        <button aria-pressed=${owner === "all"} onClick=${() => setOwner("all")}>Tất cả</button>
+        ${OWNERS.map((o) => html`<button key=${o.id} aria-pressed=${owner === o.id} onClick=${() => setOwner(o.id)}>${o.name}</button>`)}
+      </div>
+    </div>
+    <div class="mstages" role="group" aria-label="Chọn giai đoạn">${CRM_STAGES.map((s) => html`<button key=${s.id} aria-pressed=${mStage === s.id} onClick=${() => setMStage(s.id)}>${s.name}<span class="num">${vis.filter((d) => d.stage === s.id).length}</span></button>`)}</div>
+    ${vis.length === 0 ? html`<div class="card empty" style=${{ padding: 36 }}><svg class="e" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${P.search} /></svg><b>Không có cơ hội phù hợp</b><span>Thử từ khóa khác hoặc bỏ bộ lọc người phụ trách.</span><button class="btn btn-g" onClick=${clear}>Xóa bộ lọc</button></div>`
+    : html`<div class="board">${CRM_STAGES.map((s) => { const col = vis.filter((d) => d.stage === s.id); return html`<section class=${"col" + (mStage === s.id ? " m-on" : "")} key=${s.id} aria-label=${s.name}>
+      <div class="col-h"><b>${s.name}</b><span class="num">${col.length}</span></div><div class="col-s num">${vnd(sum(col))} triệu ₫</div>
+      <div class="deals">${col.length === 0 ? html`<div class="col-empty">Chưa có cơ hội ở giai đoạn này</div>` : col.map((d) => html`<button class="deal" key=${d.id} id=${"deal-" + d.id} aria-expanded=${openId === d.id} onClick=${() => setOpenId(d.id)}>
+        <div><small>${d.company}</small><b>${d.title}</b></div>
+        <div class="ft"><span class="val num">${vnd(d.value)} tr ₫</span><span class="avatar" title=${"Phụ trách: " + d.owner}>${d.owner}</span></div></button>`)}</div></section>`; })}</div>`}
+    <p class="sr" aria-live="polite">${msg}</p>
+    ${open ? html`<div class="drawer-scrim" onClick=${close}></div>
+      <aside class="drawer" role="dialog" aria-label=${"Chi tiết cơ hội " + open.title}>
+        <div class="drawer-h"><div><div class="mute">${open.company}</div><h4 tabindex="-1" ref=${head}>${open.title}</h4></div><button class="x" onClick=${close} aria-label="Đóng chi tiết"><${Icon} n="x" s=${18} /></button></div>
+        <div class="grid2"><div><div class="mute">Giá trị (giả định)</div><b class="num">${vnd(open.value)} triệu ₫</b></div><div><div class="mute">Nguồn</div><b>${open.source}</b></div></div>
+        <div class="fld"><label for="stage-sel">Giai đoạn</label><select id="stage-sel" value=${open.stage} onChange=${(e) => move(open.id, e.target.value)}>${CRM_STAGES.map((s) => html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></div>
+        <div><div class="mute">Bước tiếp theo</div><div style=${{ fontSize: 14, marginTop: 2 }}>${open.next}</div></div>
+        <div><div class="h-sm" style=${{ marginBottom: 10 }}>Lịch sử</div><ul class="tl">${open.log.map(([t, x], i) => html`<li key=${i}><div>${x}<small>${t}</small></div></li>`)}</ul></div>
+        ${nextStage ? html`<button class="btn btn-p" onClick=${() => move(open.id, nextStage.id)}>Chuyển sang “${nextStage.name}” <${Icon} n="arrow" s=${15} /></button>` : html`<${Pill} tone="ok">Cơ hội đã chốt (mẫu)<//>`}
+      </aside>` : null}
+  </div>`;
+}
+
+/* ============ root ============ */
+function Showcase() {
+  const reduced = useReduced();
+  const [cur, setCur] = useState(0);
+  const refs = useRef([]);
+  const onKey = (e) => {
+    const n = CATS.length; let k = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") k = (cur + 1) % n;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") k = (cur - 1 + n) % n;
+    else if (e.key === "Home") k = 0; else if (e.key === "End") k = n - 1;
+    if (k !== null) { e.preventDefault(); setCur(k); refs.current[k] && refs.current[k].focus(); }
+  };
+  const cat = CATS[cur];
+  return html`<section class="vs" aria-labelledby="vs-title"><div class="wrap">
+    <div class="vs-head"><div><div class="eyebrow">Giải pháp trực quan</div><h2 id="vs-title">Khám phá công nghệ qua trải nghiệm thực tế.</h2></div>
+      <p>Từ quản trị doanh nghiệp đến tự động hóa thông minh, khám phá các giao diện minh họa giải pháp VEX Tech có thể thiết kế và phát triển.</p></div>
+    <div class="tabs" role="tablist" aria-label="Danh mục giao diện minh họa" onKeyDown=${onKey}>
+      ${CATS.map((c, i) => html`<button key=${c.id} ref=${(el) => (refs.current[i] = el)} role="tab" id=${"vs-tab-" + c.id} aria-selected=${cur === i} aria-controls=${"vs-panel-" + c.id} tabindex=${cur === i ? 0 : -1} class="tab" onClick=${() => setCur(i)}>
+        <span class="tab-ico"><${Icon} n=${c.icon} s=${19} /></span>
+        <span><b><span class="t-long">${c.tab}</span><span class="t-short">${c.short}</span></b><small>${c.desc}</small></span></button>`)}
+    </div>
+    <div class="stage">
+      <${Panel} cat=${CATS[0]} active=${cur === 0} first=${true} reduced=${reduced}><${Dashboard} /><//>
+      <${Panel} cat=${CATS[1]} active=${cur === 1} first=${false} reduced=${reduced}><${Automation} reduced=${reduced} /><//>
+      <${Panel} cat=${CATS[2]} active=${cur === 2} first=${false} reduced=${reduced}><${Crm} reduced=${reduced} /><//>
+      <p class="stage-note"><${Icon} n="info" s=${16} /><span>Tên, số liệu và tiền tệ trong các giao diện này đều là giả định, chỉ nhằm minh họa. Đây không phải sản phẩm thương mại đã phát hành.</span></p>
+    </div>
+    <div class="caps"><div><h3>Có thể thiết kế và phát triển</h3><a class="link" href="#lien-he">Trao đổi về nhu cầu của bạn <${Icon} n="arrow" s=${16} /></a></div>
+      ${cat.caps.map((t) => html`<ul key=${t}><li><${Icon} n="check" s=${16} sw=${2.2} /><span>${t}</span></li></ul>`)}</div>
+  </div></section>`;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${Showcase} />`);
+</script>

@@ -41,7 +41,7 @@ function Sparkline({ data }: { data: readonly number[] }) {
       <polyline
         points={points}
         fill="none"
-        stroke="#1597ef"
+        className="stroke-brand"
         strokeWidth={2}
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -73,7 +73,7 @@ function RevenueChart() {
         </p>
         <p className="mt-0.5 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-ink tabular-nums">
           {formatVnd(last.revenue)}{" "}
-          <span className="font-ui text-[12.5px] font-normal tracking-normal text-[#5f7089]">
+          <span className="font-ui text-[12.5px] font-normal tracking-normal text-ink-3">
             triệu ₫ · {last.month}
           </span>
         </p>
@@ -84,7 +84,7 @@ function RevenueChart() {
           Doanh thu (giả định)
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <i className="w-3.5 border-t-2 border-dashed border-[#5f7089]" />
+          <i className="w-3.5 border-t-2 border-dashed border-ink-3" />
           Kế hoạch (giả định)
         </span>
       </p>
@@ -97,7 +97,7 @@ function RevenueChart() {
           {ticks.map((t) => (
             <span
               key={t}
-              className="absolute right-2 -translate-y-1/2 font-ui text-[11px] text-[#5f7089] tabular-nums"
+              className="absolute right-2 -translate-y-1/2 font-ui text-[11px] text-ink-3 tabular-nums"
               style={{ top: `${100 - (t / max) * 100}%` }}
             >
               {formatVnd(t)}
@@ -117,16 +117,16 @@ function RevenueChart() {
               x2={100}
               y1={100 - (t / max) * 100}
               y2={100 - (t / max) * 100}
-              stroke="#d9eaf6"
+              className="stroke-line"
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
             />
           ))}
-          <path d={area} fill="rgba(21,151,239,0.12)" />
+          <path d={area} className="fill-brand/12" />
           <path
             d={plan}
             fill="none"
-            stroke="#5f7089"
+            className="stroke-ink-3"
             strokeWidth={2}
             strokeDasharray="5 5"
             vectorEffect="non-scaling-stroke"
@@ -134,7 +134,7 @@ function RevenueChart() {
           <path
             d={line}
             fill="none"
-            stroke="#0754c3"
+            className="stroke-brand-deep"
             strokeWidth={3}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -143,7 +143,7 @@ function RevenueChart() {
         </svg>
         <div
           aria-hidden="true"
-          className="col-start-2 mt-2 grid grid-cols-12 font-ui text-[11px] text-[#5f7089] tabular-nums"
+          className="col-start-2 mt-2 grid grid-cols-12 font-ui text-[11px] text-ink-3 tabular-nums"
         >
           {REVENUE_SERIES.map((p) => (
             <span key={p.month} className="text-center max-[559px]:[&:nth-child(odd)]:invisible">
@@ -166,7 +166,7 @@ function TaskStatus() {
         <p className="font-ui text-[14.5px] font-semibold text-ink">
           Trạng thái công việc
         </p>
-        <p className="font-ui text-[12.5px] text-[#5f7089] tabular-nums">
+        <p className="font-ui text-[12.5px] text-ink-3 tabular-nums">
           {total} công việc mẫu
         </p>
       </div>
@@ -201,7 +201,7 @@ export function DashboardPreview() {
     <div className="grid min-[820px]:grid-cols-[60px_minmax(0,1fr)] min-[1100px]:grid-cols-[188px_minmax(0,1fr)]">
       <aside
         aria-hidden="true"
-        className="hidden content-start justify-items-center gap-1 border-r border-brand-deep/10 bg-[#f6fbff] px-2 py-3.5 min-[820px]:grid min-[1100px]:justify-items-stretch min-[1100px]:p-3"
+        className="hidden content-start justify-items-center gap-1 border-r border-brand-deep/10 bg-brand-tint px-2 py-3.5 min-[820px]:grid min-[1100px]:justify-items-stretch min-[1100px]:p-3"
       >
         <div className="flex items-center gap-2.5 pb-3 font-semibold text-ink min-[1100px]:px-2 min-[1100px]:pt-1">
           <i className="size-[22px] rounded-[7px] bg-brand-deep" />
@@ -212,7 +212,7 @@ export function DashboardPreview() {
             key={item.label}
             className={`flex items-center gap-2.5 rounded-[10px] p-2.5 font-ui text-[13.5px] min-[1100px]:px-2.5 min-[1100px]:py-[9px] ${
               i === 0
-                ? "bg-white font-medium text-brand-deep shadow-[0_1px_2px_rgba(7,84,195,0.06),0_4px_12px_rgba(7,84,195,0.05)]"
+                ? "bg-white font-medium text-brand-deep shadow-soft"
                 : "text-body"
             }`}
           >
@@ -236,13 +236,13 @@ export function DashboardPreview() {
               key={kpi.id}
               className={`${cardClass} grid gap-1 px-4 pb-3 pt-3.5 max-[400px]:grid-cols-[1fr_auto] max-[400px]:items-center max-[400px]:gap-x-2.5`}
             >
-              <p className="font-ui text-[12.5px] leading-[1.35] text-[#5f7089]">
+              <p className="font-ui text-[12.5px] leading-[1.35] text-ink-3">
                 {kpi.label}
               </p>
               <p className="whitespace-nowrap text-[25px] font-semibold leading-[1.2] tracking-[-0.02em] text-ink tabular-nums">
                 {kpi.value ?? formatVnd(revenue)}
                 {kpi.value ? null : (
-                  <span className="ml-1 font-ui text-[13px] font-medium tracking-normal text-[#5f7089]">
+                  <span className="ml-1 font-ui text-[13px] font-medium tracking-normal text-ink-3">
                     triệu ₫
                   </span>
                 )}
@@ -262,7 +262,7 @@ export function DashboardPreview() {
         <div className={`${cardClass} px-4 py-1`}>
           <div
             aria-hidden="true"
-            className="hidden grid-cols-[minmax(0,2.2fr)_40px_minmax(0,1.4fr)_130px_84px] items-center gap-3.5 border-b border-brand-deep/10 py-2.5 font-ui text-xs text-[#5f7089] min-[820px]:grid"
+            className="hidden grid-cols-[minmax(0,2.2fr)_40px_minmax(0,1.4fr)_130px_84px] items-center gap-3.5 border-b border-brand-deep/10 py-2.5 font-ui text-xs text-ink-3 min-[820px]:grid"
           >
             <span>Dự án</span>
             <span>PT</span>
@@ -278,7 +278,7 @@ export function DashboardPreview() {
               >
                 <div className="min-w-0 font-medium text-ink">
                   {p.name}
-                  <span className="block text-xs font-normal text-[#5f7089]">{p.code}</span>
+                  <span className="block text-xs font-normal text-ink-3">{p.code}</span>
                 </div>
                 <span
                   title={`Người phụ trách ${p.owner}`}
@@ -300,7 +300,7 @@ export function DashboardPreview() {
                 <span className="min-[820px]:order-none">
                   <Pill tone={p.status}>{p.statusLabel}</Pill>
                 </span>
-                <span className="order-4 col-span-2 text-xs text-[#5f7089] tabular-nums before:content-['Hạn:_'] min-[820px]:order-none min-[820px]:col-span-1 min-[820px]:text-right min-[820px]:text-[12.5px] min-[820px]:before:content-none">
+                <span className="order-4 col-span-2 text-xs text-ink-3 tabular-nums before:content-['Hạn:_'] min-[820px]:order-none min-[820px]:col-span-1 min-[820px]:text-right min-[820px]:text-[12.5px] min-[820px]:before:content-none">
                   {p.due}
                 </span>
               </li>

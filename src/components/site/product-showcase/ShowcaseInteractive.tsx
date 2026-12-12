@@ -71,7 +71,7 @@ export function ShowcaseInteractive() {
             aria-controls={panelId(category.id)}
             tabIndex={current === index ? 0 : -1}
             onClick={() => setCurrent(index)}
-            className="group grid min-w-0 grid-cols-1 justify-items-center gap-2 rounded-2xl border border-brand-deep/10 bg-white px-1.5 py-3 text-center transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:border-brand-deep/25 hover:bg-[#f6fbff] aria-selected:border-brand-deep aria-selected:bg-white aria-selected:shadow-[0_0_0_1px_var(--color-brand-deep),0_4px_12px_rgba(7,84,195,0.05)] motion-reduce:transition-none min-[820px]:grid-cols-[40px_minmax(0,1fr)] min-[820px]:items-center min-[820px]:justify-items-stretch min-[820px]:gap-3.5 min-[820px]:rounded-[18px] min-[820px]:px-[18px] min-[820px]:py-4 min-[820px]:text-left"
+            className="group grid min-w-0 grid-cols-1 justify-items-center gap-2 rounded-2xl border border-brand-deep/10 bg-white px-1.5 py-3 text-center transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:border-brand-deep/25 hover:bg-brand-tint aria-selected:border-brand-deep aria-selected:bg-white aria-selected:shadow-soft aria-selected:ring-1 aria-selected:ring-brand-deep motion-reduce:transition-none min-[820px]:grid-cols-[40px_minmax(0,1fr)] min-[820px]:items-center min-[820px]:justify-items-stretch min-[820px]:gap-3.5 min-[820px]:rounded-[18px] min-[820px]:px-[18px] min-[820px]:py-4 min-[820px]:text-left"
           >
             <span className="grid size-[34px] place-items-center rounded-xl bg-brand-light text-brand-deep transition-colors duration-200 group-aria-selected:bg-brand-deep group-aria-selected:text-white motion-reduce:transition-none min-[400px]:size-10">
               <ShowcaseIcon name={category.icon} className="size-[19px]" />
@@ -81,7 +81,7 @@ export function ShowcaseInteractive() {
                 <span className="hidden min-[820px]:inline">{category.tabLabel}</span>
                 <span className="min-[820px]:hidden">{category.shortLabel}</span>
               </span>
-              <span className="mt-0.5 hidden font-ui text-[13.5px] leading-[1.4] text-[#5f7089] min-[820px]:block">
+              <span className="mt-0.5 hidden font-ui text-[13.5px] leading-[1.4] text-ink-3 min-[820px]:block">
                 {category.description}
               </span>
             </span>
@@ -109,7 +109,7 @@ export function ShowcaseInteractive() {
           );
         })}
         <p className="mt-[18px] flex items-start gap-2.5 font-ui text-[13.5px] leading-normal text-body">
-          <ShowcaseIcon name="info" className="mt-[3px] size-4 text-[#5f7089]" />
+          <ShowcaseIcon name="info" className="mt-[3px] size-4 text-ink-3" />
           <span>
             Tên, số liệu và tiền tệ trong các giao diện này đều là giả định, chỉ
             nhằm minh họa. Đây không phải sản phẩm thương mại đã phát hành.
@@ -119,7 +119,7 @@ export function ShowcaseInteractive() {
 
       <div className="mt-8 grid gap-4 min-[820px]:mt-10 min-[1100px]:grid-cols-[260px_minmax(0,1fr)] min-[1100px]:gap-6">
         <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 min-[1100px]:block">
-          <h3 className="text-[15px] font-semibold leading-snug text-[#5f7089]">
+          <h3 className="text-[15px] font-semibold leading-snug text-ink-3">
             Có thể thiết kế và phát triển
           </h3>
           <a
