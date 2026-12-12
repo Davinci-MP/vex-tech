@@ -7,12 +7,12 @@ export const SITE_OG_IMAGE = "/images/og-vex-tech.png";
 export const FACEBOOK_URL =
   "https://www.facebook.com/profile.php?id=61559562544970";
 
-// Nhãn theo S2A. Anchor giữ id hiện có cho tới khi các section được đổi
-// (M7: thêm "Vì sao VEX Tech" #vi-sao).
+// Nhãn và anchor theo S2A.
 export const NAV_ITEMS = [
   { label: "Giải pháp", href: "#giai-phap" },
   { label: "Quy trình", href: "#quy-trinh" },
   { label: "Demo", href: "#demo" },
+  { label: "Vì sao VEX Tech", href: "#vi-sao" },
 ] as const;
 
 export const CONTACT_HREF = "#lien-he";

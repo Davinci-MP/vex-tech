@@ -6,6 +6,7 @@ import { Hero } from "@/components/site/Hero";
 import { Process } from "@/components/site/Process";
 import { ProductShowcase } from "@/components/site/product-showcase/ProductShowcase";
 import { Solutions } from "@/components/site/Solutions";
+import { WhyVex } from "@/components/site/WhyVex";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <Solutions />
         <Process />
         <ProductShowcase />
+        <WhyVex />
         <ConsultCta />
       </main>
       <Footer />

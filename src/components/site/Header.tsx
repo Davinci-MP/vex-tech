@@ -19,12 +19,12 @@ export function Header() {
         </a>
 
         <nav aria-label="Điều hướng chính" className="hidden min-[820px]:block">
-          <ul className="flex items-center gap-2 min-[1100px]:gap-4">
+          <ul className="flex items-center gap-1 min-[1100px]:gap-4">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-11 items-center px-3 font-ui text-[0.90625rem] text-body transition-colors duration-200 hover:text-brand-deep motion-reduce:transition-none"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap px-2.5 font-ui text-[0.90625rem] text-body transition-colors duration-200 hover:text-brand-deep motion-reduce:transition-none min-[1100px]:px-3"
                 >
                   {item.label}
                 </a>
@@ -34,7 +34,7 @@ export function Header() {
         </nav>
 
         <div className="hidden min-[820px]:block">
-          <ButtonLink href={CONTACT_HREF} size="sm">
+          <ButtonLink href={CONTACT_HREF} size="sm" className="whitespace-nowrap">
             Nhận tư vấn
             <IconArrowRight className="size-4" />
           </ButtonLink>

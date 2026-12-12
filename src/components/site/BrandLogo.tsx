@@ -51,7 +51,7 @@ export function BrandWordmark({ eager = false }: { eager?: boolean }) {
         loading={eager ? "eager" : "lazy"}
         className="h-8 w-auto"
       />
-      <span className="font-sans text-[1.1875rem] font-bold leading-none tracking-[-0.01em] text-ink">
+      <span className="whitespace-nowrap font-sans text-[1.1875rem] font-bold leading-none tracking-[-0.01em] text-ink">
         VEX Tech
         <small className="mt-1 hidden text-[0.625rem] font-medium tracking-[0.28em] text-brand-deep sm:block">
           BUILD SMARTER
