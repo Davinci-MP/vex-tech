@@ -152,3 +152,21 @@ export function IconShield({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconBolt({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+    </svg>
+  );
+}
+
+export function IconDatabase({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z" />
+      <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
+      <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+    </svg>
+  );
+}
