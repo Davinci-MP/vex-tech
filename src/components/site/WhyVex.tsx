@@ -73,10 +73,10 @@ export function WhyVex() {
 
         <div className="min-w-0 overflow-hidden rounded-[1.75rem] bg-night text-white shadow-raised">
           <Image
-            src="/images/vex-tech-logo.png"
+            src="/images/vex-tech-logo-dark.webp"
             alt="Logo VEX Tech"
-            width={1536}
-            height={1024}
+            width={1200}
+            height={800}
             sizes="(min-width: 1100px) 560px, 100vw"
             className="aspect-[3/2] h-auto w-full object-cover"
           />
