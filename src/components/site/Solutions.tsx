@@ -1,44 +1,56 @@
+import type { ComponentType } from "react";
+import { SERVICE_NAMES } from "@/lib/site";
+import { Container, SectionHeading } from "@/components/ui/Layout";
 import {
-  Container,
-  SectionHeading,
-  cardTitleClass,
-} from "@/components/ui/Layout";
-import {
-  IconAutomation,
   IconCheck,
-  IconIntegration,
-  IconSoftware,
+  IconCode,
+  IconGrid,
+  IconLink,
+  IconSpark,
 } from "@/components/ui/icons";
 
-const solutions = [
+type Service = {
+  icon: ComponentType<{ className?: string }>;
+  text: string;
+  points: readonly [string, string, string];
+};
+
+// Thứ tự trùng với SERVICE_NAMES (dùng chung với footer).
+const services: readonly Service[] = [
   {
-    icon: IconAutomation,
-    title: "AI Automation",
-    text: "Tự động hóa các quy trình lặp lại và kết nối công cụ, để đội ngũ tập trung vào công việc tạo giá trị.",
+    icon: IconSpark,
+    text: "Tự động hóa các tác vụ lặp lại trong vận hành: tiếp nhận yêu cầu, phân loại, cập nhật dữ liệu, gửi thông báo.",
     points: [
-      "Tự động hóa quy trình vận hành",
-      "Luồng xử lý và trợ lý ứng dụng AI",
-      "Kết nối với công cụ đang sử dụng",
+      "Quy trình tự động theo điều kiện",
+      "AI hỗ trợ phân loại, tóm tắt",
+      "Con người duyệt ở bước quan trọng",
     ],
   },
   {
-    icon: IconSoftware,
-    title: "Business Software & SaaS",
-    text: "Thiết kế và xây dựng phần mềm theo đúng cách doanh nghiệp làm việc, từ quản trị nội bộ đến nền tảng SaaS.",
+    icon: IconCode,
+    text: "Xây ứng dụng web riêng, khớp với cách doanh nghiệp bạn đang làm việc thay vì ép quy trình theo phần mềm có sẵn.",
     points: [
-      "Phần mềm quản trị theo yêu cầu",
-      "Nền tảng SaaS cho sản phẩm riêng",
-      "Báo cáo và bảng điều khiển rõ ràng",
+      "Web app và cổng nội bộ",
+      "Thiết kế UX theo người dùng thực tế",
+      "Phát triển theo từng mốc nhỏ",
     ],
   },
   {
-    icon: IconIntegration,
-    title: "System Integration",
-    text: "Kết nối các hệ thống rời rạc thành một luồng dữ liệu thống nhất, ổn định và sẵn sàng mở rộng.",
+    icon: IconGrid,
+    text: "Hệ thống quản lý khách hàng, đơn hàng, công việc, báo cáo, và nền tảng SaaS nhiều tổ chức, nhiều vai trò.",
     points: [
-      "Tích hợp API và nguồn dữ liệu",
-      "Đồng bộ dữ liệu giữa các hệ thống",
-      "Chuẩn hóa quy trình dữ liệu",
+      "Phân quyền theo vai trò",
+      "Nhật ký hoạt động",
+      "Dashboard và báo cáo",
+    ],
+  },
+  {
+    icon: IconLink,
+    text: "Kết nối các công cụ đang dùng để dữ liệu chạy một chiều thông suốt, giảm nhập liệu thủ công giữa các nơi.",
+    points: [
+      "Kết nối qua API chính thức",
+      "Đồng bộ dữ liệu giữa hệ thống",
+      "Theo dõi lỗi và thử lại an toàn",
     ],
   },
 ];
@@ -48,55 +60,42 @@ export function Solutions() {
     <section
       id="giai-phap"
       aria-labelledby="solutions-title"
-      className="-scroll-mt-20 bg-brand-light/70 py-20 sm:-scroll-mt-28 sm:py-28"
+      className="bg-white py-20 min-[820px]:py-28"
     >
       <Container>
         <SectionHeading
           id="solutions-title"
           eyebrow="Giải pháp"
-          title="Ba nhóm giải pháp cho vận hành hiện đại"
-          description="Từ tự động hóa đến phần mềm và tích hợp, mỗi giải pháp được xây dựng quanh quy trình thực tế của doanh nghiệp."
+          title="Bốn mảng chuyên môn, một cách làm nhất quán."
+          description="Từ tự động hóa nhỏ cho một bộ phận đến nền tảng SaaS nhiều tổ chức, mỗi dự án đi qua cùng một quy trình rõ ràng."
         />
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 xl:mt-16 xl:grid-cols-3">
-          {solutions.map((item, index) => {
-            const isLast = index === solutions.length - 1;
-            return (
-              <li key={item.title} className={isLast ? "md:max-xl:col-span-2" : ""}>
-                <article className="relative flex h-full flex-col rounded-3xl border border-brand-deep/10 bg-white p-6 transition-[translate] duration-200 ease-[var(--ease-out)] after:pointer-events-none after:absolute after:inset-0 after:rounded-3xl after:opacity-0 after:shadow-[0_24px_48px_-32px_rgba(7,84,195,0.45)] after:transition-opacity after:duration-200 hover:after:opacity-100 motion-safe:hover:-translate-y-0.5 sm:p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-light text-brand-deep">
-                      <item.icon className="size-6" />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="font-ui text-sm font-semibold tabular-nums text-brand-deep"
+        <ul className="mt-10 grid gap-5 min-[640px]:grid-cols-2 min-[820px]:mt-14 min-[1100px]:grid-cols-4">
+          {services.map((service, index) => (
+            <li key={SERVICE_NAMES[index]} className="min-w-0">
+              <article className="group flex h-full flex-col gap-4 rounded-3xl border border-line bg-white px-6 pb-6 pt-7 transition-[translate,box-shadow,border-color] duration-300 ease-[var(--ease-out)] hover:border-brand/30 hover:shadow-raised motion-safe:hover:-translate-y-1.5 motion-reduce:transition-none">
+                <span className="grid size-12 place-items-center rounded-[14px] bg-brand-light text-brand-deep transition-colors duration-300 group-hover:bg-brand-deep group-hover:text-white motion-reduce:transition-none">
+                  <service.icon className="size-[1.375rem]" />
+                </span>
+                <h3 className="font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-ink">
+                  {SERVICE_NAMES[index]}
+                </h3>
+                <p className="text-pretty text-[0.9375rem] leading-relaxed text-body">
+                  {service.text}
+                </p>
+                <ul className="mt-auto grid gap-2 border-t border-line pt-4">
+                  {service.points.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-body"
                     >
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h3 className={`mt-8 ${cardTitleClass}`}>{item.title}</h3>
-                  <p className="mb-6 mt-3 text-pretty text-base leading-7 text-body">
-                    {item.text}
-                  </p>
-                  <ul
-                    className={`mt-auto flex flex-col gap-3 border-t border-brand-deep/10 pt-6 ${
-                      isLast ? "md:max-xl:grid md:max-xl:grid-cols-3 md:max-xl:gap-x-6" : ""
-                    }`}
-                  >
-                    {item.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-[0.9375rem] leading-6 text-ink"
-                      >
-                        <IconCheck className="mt-0.5 size-5 shrink-0 text-brand" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            );
-          })}
+                      <IconCheck className="mt-1 size-3.5 shrink-0 text-brand" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))}
         </ul>
       </Container>
     </section>
