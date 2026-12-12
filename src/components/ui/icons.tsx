@@ -152,3 +152,31 @@ export function IconGrid({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconFile({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M8 13h8M8 17h5" />
+    </svg>
+  );
+}
+
+export function IconLayers({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="m12 2 10 5-10 5L2 7l10-5z" />
+      <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+    </svg>
+  );
+}
+
+export function IconRocket({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2" />
+      <path d="M9 15l-3-3 6-6a9 9 0 0 1 9-3 9 9 0 0 1-3 9l-6 6-3-3z" />
+      <path d="M14 9.5a1 1 0 1 0 2 0 1 1 0 0 0-2 0z" />
+    </svg>
+  );
+}
