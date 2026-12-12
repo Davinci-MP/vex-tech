@@ -3,8 +3,10 @@ import { AutomationComparison } from "@/components/site/AutomationComparison";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Method } from "@/components/site/Method";
+import { Process } from "@/components/site/Process";
+import { ProductShowcase } from "@/components/site/product-showcase/ProductShowcase";
 import { Solutions } from "@/components/site/Solutions";
+import { WhyVex } from "@/components/site/WhyVex";
 
 export default function Home() {
   return (
@@ -20,7 +22,9 @@ export default function Home() {
         <Hero />
         <AutomationComparison />
         <Solutions />
-        <Method />
+        <Process />
+        <ProductShowcase />
+        <WhyVex />
         <ConsultCta />
       </main>
       <Footer />

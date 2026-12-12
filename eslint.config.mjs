@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tài liệu thiết kế (prototype, bản sao code tham chiếu), không phải mã nguồn.
+    "docs/**",
   ]),
 ]);
 

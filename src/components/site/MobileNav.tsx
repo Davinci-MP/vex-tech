@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { FACEBOOK_URL, NAV_ITEMS } from "@/lib/site";
+import { CONTACT_HREF, NAV_ITEMS } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { IconClose, IconMenu } from "@/components/ui/icons";
+import { IconArrowRight, IconClose, IconMenu } from "@/components/ui/icons";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -23,7 +23,7 @@ export function MobileNav() {
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 820px)");
     const onChange = () => {
       if (desktop.matches) setOpen(false);
     };
@@ -41,7 +41,7 @@ export function MobileNav() {
   return (
     <div
       ref={rootRef}
-      className="md:hidden"
+      className="min-[820px]:hidden"
       onBlur={(event) => {
         const next = event.relatedTarget as Node | null;
         if (next && !rootRef.current?.contains(next)) setOpen(false);
@@ -50,7 +50,7 @@ export function MobileNav() {
       <button
         ref={buttonRef}
         type="button"
-        className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-[scale,background-color] duration-150 ease-[var(--ease-out)] hover:bg-brand-light motion-safe:active:scale-[0.95]"
+        className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-white text-ink transition-[scale,background-color] duration-150 ease-[var(--ease-out)] hover:bg-brand-tint motion-safe:active:scale-[0.95]"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Đóng menu" : "Mở menu"}
@@ -62,7 +62,7 @@ export function MobileNav() {
       {open ? (
         <div
           id={panelId}
-          className="menu-enter absolute inset-x-0 top-full border-b border-brand-deep/10 bg-white px-5 pb-6 pt-2 shadow-[0_24px_40px_-24px_rgba(10,31,61,0.25)]"
+          className="menu-enter absolute inset-x-0 top-full border-y border-line bg-white px-5 pb-6 pt-2 shadow-raised sm:px-8"
         >
           <nav aria-label="Điều hướng chính">
             <ul>
@@ -70,7 +70,7 @@ export function MobileNav() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="flex min-h-12 items-center border-b border-brand-deep/10 font-ui text-lg font-medium text-ink"
+                    className="flex min-h-12 items-center border-b border-line font-ui text-[1.0625rem] text-ink"
                     onClick={() => setOpen(false)}
                   >
                     {item.label}
@@ -79,12 +79,9 @@ export function MobileNav() {
               ))}
             </ul>
           </nav>
-          <ButtonLink
-            href={FACEBOOK_URL}
-            external
-            className="mt-5 w-full"
-          >
-            Liên hệ tư vấn
+          <ButtonLink href={CONTACT_HREF} className="mt-5 w-full">
+            Nhận tư vấn
+            <IconArrowRight className="size-4" />
           </ButtonLink>
         </div>
       ) : null}

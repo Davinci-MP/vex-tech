@@ -7,8 +7,20 @@ export const SITE_OG_IMAGE = "/images/og-vex-tech.png";
 export const FACEBOOK_URL =
   "https://www.facebook.com/profile.php?id=61559562544970";
 
+// Nhãn và anchor theo S2A.
 export const NAV_ITEMS = [
   { label: "Giải pháp", href: "#giai-phap" },
-  { label: "Phương pháp", href: "#phuong-phap" },
-  { label: "Liên hệ", href: "#lien-he" },
+  { label: "Quy trình", href: "#quy-trinh" },
+  { label: "Demo", href: "#demo" },
+  { label: "Vì sao VEX Tech", href: "#vi-sao" },
+] as const;
+
+export const CONTACT_HREF = "#lien-he";
+export const DEMO_HREF = "#demo";
+
+export const SERVICE_NAMES = [
+  "AI Automation",
+  "Phần mềm theo yêu cầu",
+  "Quản trị doanh nghiệp & SaaS",
+  "Tích hợp hệ thống",
 ] as const;

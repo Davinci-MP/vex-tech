@@ -1,62 +1,63 @@
-import { FACEBOOK_URL, NAV_ITEMS } from "@/lib/site";
+import { CONTACT_HREF, FACEBOOK_URL, NAV_ITEMS, SERVICE_NAMES } from "@/lib/site";
 import { Container } from "@/components/ui/Layout";
 import { IconExternal } from "@/components/ui/icons";
-import { BrandLogoFull } from "./BrandLogo";
+import { BrandWordmark } from "./BrandLogo";
 
-const services = [
-  "AI Automation",
-  "Business Software & SaaS",
-  "System Integration",
-];
+const headingClass =
+  "mb-2 font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-ink-3";
 
 const linkClass =
-  "inline-flex min-h-11 items-center gap-1.5 font-ui text-[0.9375rem] text-body transition-[color] duration-150 hover:text-brand-deep";
+  "inline-flex min-h-10 items-center gap-1.5 font-ui text-[0.90625rem] text-body transition-colors duration-200 hover:text-brand-deep motion-reduce:transition-none";
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-deep/10 bg-brand-light/70">
-      <Container className="py-14 sm:py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-line bg-white">
+      <Container className="pb-9 pt-16">
+        <div className="grid gap-10 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <BrandLogoFull sizes="112px" className="h-24" />
-            <p className="mt-5 max-w-xs font-ui text-base font-medium text-ink">
-              Build Smarter. Grow Faster.
-            </p>
-            <p className="mt-2 max-w-xs text-sm leading-6 text-body">
-              Giải pháp AI, phần mềm và tự động hóa cho doanh nghiệp.
+            <BrandWordmark />
+            <p className="mt-[1.125rem] max-w-[36ch] font-ui text-[0.90625rem] leading-6 text-body">
+              Giải pháp AI Automation, phần mềm theo yêu cầu và tích hợp hệ
+              thống cho doanh nghiệp Việt Nam.
             </p>
           </div>
 
-          <nav aria-label="Điều hướng chân trang">
-            <h2 className="font-ui text-sm font-semibold text-ink">Khám phá</h2>
-            <ul className="mt-3">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} className={linkClass}>
-                    {item.label}
+          <div>
+            <h2 className={headingClass}>Giải pháp</h2>
+            <ul>
+              {SERVICE_NAMES.map((name) => (
+                <li key={name}>
+                  <a href="#giai-phap" className={linkClass}>
+                    {name}
                   </a>
                 </li>
               ))}
             </ul>
+          </div>
+
+          <nav aria-label="Điều hướng chân trang">
+            <h2 className={headingClass}>Khám phá</h2>
+            <ul>
+              {NAV_ITEMS.filter((item) => item.href !== "#giai-phap").map(
+                (item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className={linkClass}>
+                      {item.label}
+                    </a>
+                  </li>
+                ),
+              )}
+              <li>
+                <a href={CONTACT_HREF} className={linkClass}>
+                  Liên hệ
+                </a>
+              </li>
+            </ul>
           </nav>
 
           <div>
-            <h2 className="font-ui text-sm font-semibold text-ink">Dịch vụ</h2>
-            <ul className="mt-3">
-              {services.map((service) => (
-                <li
-                  key={service}
-                  className="flex min-h-11 items-center font-ui text-[0.9375rem] text-body"
-                >
-                  {service}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="font-ui text-sm font-semibold text-ink">Kết nối</h2>
-            <ul className="mt-3">
+            <h2 className={headingClass}>Liên hệ</h2>
+            <ul>
               <li>
                 <a
                   href={FACEBOOK_URL}
@@ -73,9 +74,10 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-brand-deep/10 pt-6 font-ui text-sm text-body">
-          © VEX Tech. Bảo lưu mọi quyền.
-        </p>
+        <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-line pt-6 font-ui text-[0.8125rem] text-ink-3">
+          <p>© VEX Tech. Bảo lưu mọi quyền.</p>
+          <p>Build Smarter. Grow Faster.</p>
+        </div>
       </Container>
     </footer>
   );
