@@ -8,14 +8,15 @@ export const FACEBOOK_URL =
   "https://www.facebook.com/profile.php?id=61559562544970";
 
 // Nhãn theo S2A. Anchor giữ id hiện có cho tới khi các section được đổi
-// (M6: #demo, M7: thêm "Vì sao VEX Tech" #vi-sao).
+// (M7: thêm "Vì sao VEX Tech" #vi-sao).
 export const NAV_ITEMS = [
   { label: "Giải pháp", href: "#giai-phap" },
   { label: "Quy trình", href: "#quy-trinh" },
-  { label: "Demo", href: "#giai-phap-truc-quan" },
+  { label: "Demo", href: "#demo" },
 ] as const;
 
 export const CONTACT_HREF = "#lien-he";
+export const DEMO_HREF = "#demo";
 
 export const SERVICE_NAMES = [
   "AI Automation",

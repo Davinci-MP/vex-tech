@@ -4,9 +4,9 @@ import { ShowcaseInteractive } from "./ShowcaseInteractive";
 export function ProductShowcase() {
   return (
     <section
-      id="giai-phap-truc-quan"
+      id="demo"
       aria-labelledby="product-showcase-title"
-      className="-scroll-mt-20 bg-white py-16 min-[820px]:py-[88px] min-[1100px]:py-28 sm:-scroll-mt-28"
+      className="bg-white py-16 min-[820px]:py-[88px] min-[1100px]:py-28"
     >
       <Container>
         <div className="mb-8 grid gap-4 min-[820px]:mb-12 min-[1100px]:grid-cols-[1.1fr_0.9fr] min-[1100px]:items-end min-[1100px]:gap-x-16">

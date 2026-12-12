@@ -1,5 +1,5 @@
 import type { CSSProperties, ComponentType } from "react";
-import { CONTACT_HREF } from "@/lib/site";
+import { CONTACT_HREF, DEMO_HREF } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Layout";
 import {
@@ -98,7 +98,7 @@ export function Hero() {
               <IconArrowRight className="size-[1.125rem]" />
             </ButtonLink>
             <ButtonLink
-              href="#giai-phap-truc-quan"
+              href={DEMO_HREF}
               variant="secondary"
               className="[&_svg]:translate-x-0!"
             >

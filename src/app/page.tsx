@@ -21,8 +21,8 @@ export default function Home() {
         <Hero />
         <AutomationComparison />
         <Solutions />
-        <ProductShowcase />
         <Process />
+        <ProductShowcase />
         <ConsultCta />
       </main>
       <Footer />
