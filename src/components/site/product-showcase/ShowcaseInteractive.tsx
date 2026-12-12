@@ -124,7 +124,7 @@ export function ShowcaseInteractive() {
           </h3>
           <a
             href="#lien-he"
-            className="inline-flex items-center gap-2 whitespace-nowrap font-ui text-[14.5px] font-semibold text-brand-deep underline-offset-4 hover:underline min-[1100px]:mt-3"
+            className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-ui text-[14.5px] font-semibold text-brand-deep underline-offset-4 hover:underline min-[1100px]:mt-3"
           >
             Trao đổi về nhu cầu của bạn
             <IconArrowRight className="size-4" />

@@ -71,7 +71,7 @@ export function WhyVex() {
           </ul>
         </div>
 
-        <div className="on-dark min-w-0 overflow-hidden rounded-[1.75rem] bg-night text-white shadow-raised">
+        <div className="min-w-0 overflow-hidden rounded-[1.75rem] bg-night text-white shadow-raised">
           <Image
             src="/images/vex-tech-logo.png"
             alt="Logo VEX Tech"

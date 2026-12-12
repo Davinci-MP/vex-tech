@@ -22,9 +22,6 @@ export const eyebrowClass =
 export const sectionTitleClass =
   "text-balance text-[clamp(1.875rem,4.2vw,3rem)] font-semibold leading-[1.12] tracking-[-0.02em]";
 
-export const cardTitleClass =
-  "text-xl font-semibold leading-tight tracking-[-0.02em] text-ink";
-
 export function SectionHeading({
   eyebrow,
   title,

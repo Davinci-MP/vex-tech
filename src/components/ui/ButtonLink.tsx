@@ -3,7 +3,7 @@ import { IconExternal } from "./icons";
 
 type ButtonLinkProps = {
   href: string;
-  variant?: "primary" | "secondary" | "inverse";
+  variant?: "primary" | "secondary";
   size?: "md" | "sm";
   external?: boolean;
   children: ReactNode;
@@ -16,7 +16,6 @@ const variants = {
     "bg-brand-deep text-white shadow-cta hover:bg-brand-hover hover:shadow-cta-hover motion-safe:hover:-translate-y-px",
   secondary:
     "border border-line bg-white text-brand-deep hover:border-brand hover:bg-brand-tint",
-  inverse: "bg-white text-brand-deep hover:bg-brand-light",
 };
 
 // Vùng chạm: md 48px, sm 40px (tối thiểu theo F3.1 handoff).
